@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="vi" data-th="gold" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Ví yun0213</title>
+<style>
+/* VOICE: sang trọng, kín đáo như thẻ ngân hàng hạng VIP. IDEA: thẻ kim loại, chủ thẻ tự chọn màu và hình nền.
+   PICTURE: thẻ số dư có chip, tên chủ thẻ dập nổi. COLOUR: đen than + kim loại (vàng, bạch kim...), xanh ngọc thu, hồng đỏ chi.
+   TYPE: font hệ thống, số lớn đậm. LAYOUT: một cột, thẻ trên cùng, nút thêm nổi. */
+:root{color-scheme:dark;--bg:#0a0a0c;--card:rgba(20,20,23,.86);--card2:rgba(31,31,36,.9);--ink:#f3efe6;--mute:#a29c90;--line:rgba(255,255,255,.08);
+--gold:#d6b46a;--gold2:#f4e2a8;--goldg:linear-gradient(135deg,#a8823c 0%,#f4e2a8 38%,#d6b46a 60%,#8f6c2c 100%);--aink:#1a1408;
+--cardbg:linear-gradient(150deg,#232326 0%,#141416 45%,#0c0c0d 70%,#1c1c1f 100%);--in:#4fd1a1;--out:#ff7d7d;--chip:rgba(255,255,255,.06);--dim:.6;--bgimg:none;
+--hl:var(--gold2);--sheet:#141417;--glow:radial-gradient(120% 50% at 50% 0%,#1d1a14 0%,transparent 70%);--ov:10,10,12;--ibg:rgba(0,0,0,.35);--maskc:rgba(0,0,0,.65);--shadow:0 1px 0 transparent}
+/* Nền sáng màu ngà (mặc định): dịu mắt, sang trọng */
+:root[data-mode=light]{color-scheme:light;--bg:#F4EFE5;--card:rgba(255,253,248,.94);--card2:#F7F2E8;--ink:#211C14;--mute:#7A7163;--line:rgba(90,70,30,.14);
+--in:#0E8A5C;--out:#C2343F;--chip:rgba(90,70,30,.07);--hl:#8A6726;--sheet:#FFFCF6;--ov:244,239,229;--ibg:rgba(255,255,255,.7);--maskc:rgba(30,24,12,.38);
+--glow:radial-gradient(120% 45% at 50% 0%,#EADBB8 0%,transparent 72%);--shadow:0 6px 18px rgba(90,70,30,.08)}
+:root[data-th=platinum]{--gold:#cdd3dc;--gold2:#f3f6fa;--goldg:linear-gradient(135deg,#7d848f 0%,#f3f6fa 38%,#c3c9d2 60%,#666c76 100%);--aink:#14161a;--cardbg:linear-gradient(140deg,#4a4e57 0%,#25272c 45%,#17181b 62%,#3b3e45 100%)}
+:root[data-th=emerald]{--cardbg:linear-gradient(140deg,#13594a 0%,#0a3029 45%,#061c18 62%,#0f4a3e 100%)}
+:root[data-th=ruby]{--cardbg:linear-gradient(140deg,#6b1428 0%,#3a0a16 45%,#21050c 62%,#5a1022 100%)}
+:root[data-th=sapphire]{--gold:#cdd3dc;--gold2:#eef3fb;--goldg:linear-gradient(135deg,#7d848f 0%,#eef3fb 38%,#c3c9d2 60%,#666c76 100%);--aink:#101626;--cardbg:linear-gradient(140deg,#1d3f8a 0%,#0e2152 45%,#081332 62%,#183577 100%)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.45 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding-bottom:100px;min-height:100vh;
+background:var(--glow)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(var(--ov),var(--dim)),rgba(var(--ov),calc(var(--dim) + .15))),var(--bgimg) center/cover no-repeat,var(--bg)}
+button,input,select{font:inherit;color:inherit}
+.top{padding:16px 16px 6px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
+.brand{font-size:20px;font-weight:700;background:var(--goldg);-webkit-background-clip:text;background-clip:text;color:transparent;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icons{display:flex;gap:8px;flex:none}
+:root[data-mode=light] .top .brand{background:linear-gradient(135deg,#7a5a1e,#b38a3e 55%,#6e5018);-webkit-background-clip:text;background-clip:text}
+.iconbtn{width:44px;height:44px;display:grid;place-items:center;background:var(--ibg);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);color:var(--hl);border-radius:13px;padding:0}
+.iconbtn svg{width:22px;height:22px}
+.vip{position:relative;overflow:hidden;border-radius:22px;padding:20px 20px 18px;min-height:200px;width:100%;display:flex;flex-direction:column;
+background:var(--cardbg);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.1)}
+.vip::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.02) 0 2px,transparent 2px 6px);pointer-events:none}
+.vip::after{content:"";position:absolute;width:260px;height:260px;right:-90px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%);pointer-events:none}
+.vip{cursor:pointer}
+.vip>*{position:relative;z-index:1}
+.vip-row{display:flex;justify-content:space-between;align-items:center}
+.tier{font-size:13px;font-weight:800;letter-spacing:3px;background:var(--goldg);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chipsvg{width:44px;height:34px}
+.chipwrap{display:flex;align-items:center;gap:10px}.nfc{width:22px;height:22px;opacity:.9}
+.orn{position:absolute;left:auto;right:-8%;top:17%;width:74%;height:auto;opacity:.8;pointer-events:none;z-index:0!important}
+.bal{margin-top:6px;font-size:13px;color:rgba(255,255,255,.65)}
+.big{font-size:clamp(28px,9vw,40px);font-weight:700;letter-spacing:-.5px;white-space:nowrap;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.name{margin-top:22px;font-size:15px;font-weight:700;letter-spacing:2px;color:var(--gold2);text-shadow:0 1px 0 rgba(0,0,0,.9),0 -1px 0 rgba(255,255,255,.15);text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ccline{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:rgba(255,255,255,.7)}
+.ccline b{color:#ff9d9d;font-size:15px}
+.wrap{padding:14px 14px 0}
+.card{background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card2);border-radius:14px;padding:12px}
+.stat small{display:block;color:var(--mute);font-size:13px}
+.stat b{font-size:18px;white-space:nowrap}
+.in{color:var(--in)}.out{color:var(--out)}
+h2{font-size:16px;margin:0 0 12px;color:var(--hl);font-weight:600;display:flex;justify-content:space-between;gap:8px}
+h2 small{color:var(--mute);font-weight:400;font-size:13px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--chip);border-radius:14px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{border:0;background:none;border-radius:10px;min-height:40px;font-weight:600;color:var(--mute)}
+.seg button.on{background:var(--goldg);color:var(--aink)}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:13px;color:var(--mute);display:block}
+input,select{width:100%;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:11px 12px;font-size:16px;min-height:46px;margin-top:4px}
+input:focus,select:focus{outline:2px solid var(--gold);border-color:transparent}
+input[type=range]{padding:0;min-height:36px;accent-color:var(--gold);background:none;border:0}
+.pre{display:flex;gap:8px;overflow-x:auto;margin:12px -2px 0;padding:2px}
+.pre button{flex:none;border:1px solid var(--line);background:var(--card2);border-radius:20px;padding:7px 13px;font-size:14px;min-height:38px}
+.pre button.on{border-color:var(--gold);color:var(--hl);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.sum small{display:block;font-size:12px;color:var(--mute)}.sum b{font-size:15px;white-space:nowrap}
+.bar2{margin-top:10px}.bar2 div{display:flex;justify-content:space-between;font-size:14px;gap:8px}
+.bar2 i,.meter{display:block;height:8px;border-radius:4px;background:var(--chip);margin-top:4px;overflow:hidden}
+.bar2 i span,.meter span{display:block;height:100%;background:var(--goldg);border-radius:4px}
+.meter{height:10px;margin:10px 0 8px}.meter.warn span{background:linear-gradient(90deg,#c9772c,#ffb35c)}.meter.over span{background:linear-gradient(90deg,#b8323f,#ff7d7d)}
+.bline{display:flex;justify-content:space-between;font-size:14px;gap:8px;flex-wrap:wrap}
+.chart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;height:150px;padding-top:6px}
+.col{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:6px;cursor:pointer;border-radius:10px;padding-top:4px}
+.col.on{background:var(--chip)}
+.bars{display:flex;gap:3px;align-items:flex-end;height:100%;width:100%;justify-content:center}
+.bars i{width:min(14px,40%);border-radius:4px 4px 2px 2px;min-height:2px}
+.bars .bi{background:var(--in)}.bars .bo{background:var(--out)}
+.col small{font-size:12px;color:var(--mute)}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mute);margin-top:10px;flex-wrap:wrap}
+.legend b{color:var(--ink)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.day{font-size:13px;color:var(--mute);margin:16px 4px 6px;display:flex;justify-content:space-between}
+.item{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.item:last-child{border:0}
+.ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;font-size:20px}
+.acc{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.acc:last-of-type{border:0}
+.acc .t{flex:1}.acc .t b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.acc .t small{display:block;color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc .a{font-weight:700;white-space:nowrap}
+.acc .eye{flex:none;width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--chip);color:var(--mute);display:grid;place-items:center;padding:0;margin-left:-4px}
+.acc .eye svg{width:19px;height:19px}.acc .eye.off{color:var(--hl);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+.ghead{display:flex;align-items:center;gap:12px;padding:12px 2px 8px;cursor:pointer}
+.ghead .t{flex:1}.ghead .t b{display:block;font-weight:700}.ghead .t small{display:block;color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ghead .plus{flex:none;font-size:13px;color:var(--hl);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:10px;padding:6px 10px;background:none}
+.grp{border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:4px}.grp:last-of-type{border:0}
+.acc.sub{display:grid;grid-template-columns:32px minmax(0,1fr) auto 38px;column-gap:10px;row-gap:2px;align-items:center;padding:9px 2px 9px 14px;border:0}
+.acc.sub .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc.sub .info{grid-column:2/5;color:var(--mute);font-size:13px;line-height:1.35}
+.acc.sub .eye{margin-left:0}
+.acc.solo{grid-template-columns:42px minmax(0,1fr) auto 38px;padding:12px 2px}
+.kic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;font-size:16px;background:var(--chip)}
+.acc .a.debt{color:var(--out)}
+.acc .t small.info{white-space:normal}
+.sch{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;border-bottom:1px solid var(--line)}
+.sch:last-child{border:0}
+.dbox{width:48px;flex:none;text-align:center;border-radius:12px;background:var(--chip);padding:6px 0;border:1px solid var(--line)}
+.dbox b{display:block;font-size:19px;line-height:1.1}.dbox small{font-size:11px;color:var(--mute)}
+.sch .t{flex:1}.sch .t b{display:block;font-weight:600}.sch .t small{display:block;color:var(--mute);font-size:13px}
+.cd{font-size:13px;font-weight:700;white-space:nowrap;margin-top:2px}.cd.hot{color:var(--out)}.cd.warm{color:#ffb35c}.cd.ok{color:var(--mute)}
+.btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.mini{border:1px solid var(--line);background:var(--card2);border-radius:10px;min-height:36px;padding:0 12px;font-size:13px;font-weight:600}
+.mini.p{background:var(--goldg);color:var(--aink);border:0}
+.auto{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.auto .t{flex:1}.auto .t b{display:block;font-weight:600}.auto .t small{display:block;color:var(--mute);font-size:13px}
+.sub2{font-size:14px;color:var(--hl);margin:18px 0 6px;font-weight:600;display:flex;justify-content:space-between}
+.sub2 small{color:var(--mute);font-weight:400}
+.stat.wide{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.chk{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--ink);min-height:48px;cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--gold);flex:none}
+.badge{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;font-size:13px;font-weight:800;color:#fff;letter-spacing:.3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.addacc{margin-top:10px;width:100%;border:1px dashed color-mix(in srgb,var(--gold) 50%,transparent);background:none;color:var(--hl);border-radius:14px;min-height:46px;font-weight:600}
+.accpick button{display:inline-flex;align-items:center;gap:6px}
+.cgl{width:100%;font-size:12px;color:var(--mute);margin:6px 0 -2px}
+.cgl:first-child{margin-top:0}
+.accpick i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.ic.tr{background:color-mix(in srgb,var(--gold) 14%,transparent)}.a.tr{color:var(--hl)}
+.ic.in{background:rgba(79,209,161,.13)}.ic.out{background:rgba(255,125,125,.13)}
+.item .t{flex:1}.item .t b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .t small{color:var(--mute);font-size:13px}
+.item .a{font-weight:700;white-space:nowrap}
+.search{margin:-2px 0 4px}
+.empty{text-align:center;color:var(--mute);padding:28px 10px}
+.fab{position:fixed;right:18px;bottom:22px;background:var(--goldg);color:var(--aink);border:0;border-radius:18px;padding:0 22px;height:58px;font-size:17px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:5}
+.mask{position:fixed;inset:0;background:var(--maskc);display:none;align-items:flex-end;z-index:9}
+.mask.show{display:flex}
+#accMask,#autoMask,#formMask,#expMask,#skaMask,#skhMask{z-index:11}
+#stkMask{z-index:10}
+#accMgrMask{z-index:10}
+.sheet{background:var(--sheet);border-top:1px solid color-mix(in srgb,var(--gold) 40%,transparent);width:100%;border-radius:24px 24px 0 0;padding:18px 16px 28px;max-height:92vh;overflow-y:auto;animation:up .2s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet.rep{max-height:96vh;background:var(--bg)}
+.sheet.rep .card{margin-bottom:12px}
+.ovw{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:6px 14px;margin-bottom:12px}
+.ovw .r{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.ovw .r:last-child{border:0}.ovw .r span{color:var(--mute);font-size:14px}.ovw .r b{white-space:nowrap;text-align:right}
+.ovw .r small{display:block;font-size:12px;font-weight:600}
+.hold{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 2px 10px 14px;cursor:pointer}
+.hold .cd2{font-weight:800;letter-spacing:.5px}.hold .v{font-weight:700;text-align:right;white-space:nowrap}
+.hold small{color:var(--mute);font-size:13px}.hold .pl{font-size:13px;font-weight:700;text-align:right;white-space:nowrap}
+.pos{color:var(--in)}.neg{color:var(--out)}
+.sheet h3{margin:0 0 14px;font-size:18px;display:flex;justify-content:space-between;align-items:center;color:var(--hl)}
+.sheet h4{margin:20px 0 8px;font-size:14px;color:var(--hl);font-weight:600}
+.x{border:0;background:var(--chip);border-radius:10px;width:40px;height:40px;font-size:20px}
+.typ{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.typ button{border:2px solid var(--line);background:none;border-radius:14px;min-height:50px;font-weight:700;color:var(--mute)}
+.typ button.on.in{border-color:var(--in);color:var(--in);background:rgba(79,209,161,.08)}
+.typ button.on.tr{border-color:var(--gold);color:var(--hl);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.typ button.on.out{border-color:var(--out);color:var(--out);background:rgba(255,125,125,.08)}
+.amt{font-size:28px;font-weight:700;text-align:right}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.cats button{border:1px solid var(--line);background:var(--card2);border-radius:20px;padding:7px 12px;font-size:14px;min-height:38px}
+.cats button.on{border-color:var(--gold);color:var(--hl);background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.f{margin-bottom:12px}
+.act{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:6px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:0;border-radius:14px;min-height:50px;font-weight:700;font-size:15px;width:100%}
+.btn.p{background:var(--goldg);color:var(--aink)}.btn.d{background:rgba(255,125,125,.12);color:var(--out)}.btn.g{background:var(--chip);border:1px solid var(--line)}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.sw button{width:100%;aspect-ratio:1.586;border-radius:10px;border:2px solid transparent;padding:0;position:relative}
+.sw button.on{border-color:#fff}
+.sw span{display:block;font-size:11px;color:var(--mute);text-align:center;margin-top:4px}
+.bgprev{height:90px;border-radius:14px;border:1px dashed var(--line);background:center/cover no-repeat var(--card2);display:grid;place-items:center;color:var(--mute);font-size:13px;margin-bottom:10px}
+textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:12px;padding:10px;font:13px monospace;background:var(--card2);color:var(--ink)}
+.toast{position:fixed;left:14px;right:14px;bottom:92px;background:#222127;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);color:#fff;border-radius:14px;padding:12px 14px;display:none;justify-content:space-between;align-items:center;z-index:40}
+.toast.show{display:flex}.toast button{background:none;border:0;color:var(--hl);font-weight:700;min-height:36px}
+.note{font-size:13px;color:var(--mute);margin:8px 0}
+.lock,.splash{--hl:var(--gold2);--ink:#f3efe6;--mute:#a29c90;--line:rgba(255,255,255,.1);color:var(--ink);position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;
+background:radial-gradient(90% 60% at 50% 30%,#221e16,#0a0a0c 70%)}
+.lock.show,.splash.show{display:flex}
+.splash .brand{font-size:34px}
+.splash .name,.lock .name{margin:0;font-size:14px;flex:none}
+.splash{transition:opacity .35s}.splash.fade{opacity:0}
+.dots{display:flex;gap:16px;margin:18px 0 8px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--gold)}
+.dots i.f{background:var(--gold)}
+.dots.err{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:14px;margin-top:10px}
+.pad button{height:72px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:26px;font-weight:600}
+.pad button:active{background:color-mix(in srgb,var(--gold) 25%,transparent)}
+.pad .ghost{border:0;background:none;font-size:15px;color:var(--mute)}
+.biobtn{display:flex;align-items:center;gap:10px;margin-top:16px;background:color-mix(in srgb,var(--gold) 12%,transparent);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);color:var(--hl);border-radius:16px;padding:0 18px;min-height:52px;font-weight:600}
+.biobtn svg{width:26px;height:26px}
+.biobtn[hidden]{display:none}
+.forgot{background:none;border:0;color:var(--mute);font-size:14px;min-height:44px;margin-top:6px;text-decoration:underline}
+.lock{perspective:1100px}
+.lock.opening{animation:vaultOpen .75s cubic-bezier(.6,.05,.4,1) forwards;transform-origin:0% 50%;pointer-events:none}
+.lock.opening::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgba(244,226,168,.55),transparent 55%);animation:glow .75s ease-out forwards}
+@keyframes vaultOpen{0%{transform:perspective(1100px) rotateY(0) scale(1);opacity:1}35%{transform:perspective(1100px) rotateY(-12deg) scale(1.02);opacity:1}100%{transform:perspective(1100px) rotateY(-100deg) scale(.86);opacity:0}}
+@keyframes glow{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+.dots.ok i{background:var(--gold);box-shadow:0 0 14px var(--gold);transform:scale(1.25);transition:transform .2s}
+body.entering .top,body.entering .wrap{animation:appIn .85s cubic-bezier(.2,.8,.2,1) both}
+body.entering .wrap{animation-delay:.08s}
+@keyframes appIn{from{transform:perspective(1000px) translateZ(-160px) rotateX(8deg);opacity:0}to{transform:none;opacity:1}}
+.pad button{transition:transform .08s,background .08s}.pad button:active{transform:scale(.9)}
+@media(prefers-reduced-motion:reduce){.lock.opening,.lock.opening::after,body.entering .top,body.entering .wrap{animation-duration:.01s}}
+.lockmsg{color:var(--mute);font-size:15px;min-height:22px}
+@media(prefers-reduced-motion:reduce){.sheet,.dots.err{animation:none}.splash{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <div class="brand" id="brand">Ví yun0213</div>
+    <div class="icons">
+      <button class="iconbtn" id="eyeBtn" aria-label="Ẩn hoặc hiện số tiền"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path id="eyeP" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle id="eyeC" cx="12" cy="12" r="3"/><path id="eyeS" d="M4 4l16 16" style="display:none"/></svg></button>
+      <button class="iconbtn" id="setBtn" aria-label="Cài đặt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
+  </div>
+  <div class="vip" id="vipCard" role="button" aria-label="Xem ngân hàng và tiền mặt">
+    <svg class="orn" viewBox="0 0 360 120" aria-hidden="true" preserveAspectRatio="xMinYMid meet"><g fill="none" stroke="url(#og)" stroke-width="1.1" stroke-linecap="round">
+      <path d="M-10 78c28-2 40-22 64-22s30 18 52 18 26-16 44-16"/><path d="M-10 90c34-4 50-20 78-20s34 20 60 20 30-14 50-14 24 10 40 10"/>
+      <path d="M54 56c-10 0-16-8-12-16s16-8 20-1-2 11-8 10"/><path d="M96 74c-9-2-12-11-6-17s16-3 16 5-8 9-11 5"/>
+      <path d="M140 60c8-14 24-20 38-14s16 22 6 28-20-2-16-10 12-4 12 2"/><path d="M178 46c10-12 30-14 42-4"/>
+      <path d="M230 42c14-6 28 2 30 14s-10 20-20 14-4-16 4-14"/><path d="M262 56c12 4 26-2 32-12"/><path d="M200 84c26 0 34-16 60-16s30 14 56 14 28-10 52-10"/>
+      <path d="M12 64c6-10 18-12 26-6"/><path d="M118 92c10 8 26 8 34-2"/></g>
+      <defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4e2a8" stop-opacity=".85"/><stop offset=".6" stop-color="#d6b46a" stop-opacity=".55"/><stop offset="1" stop-color="#9c7a36" stop-opacity=".15"/></linearGradient></defs></svg>
+    <div class="vip-row">
+      <span class="tier">VIP</span>
+      <span class="chipwrap"><svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="#d6b46a" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 8.5a5 5 0 0 1 0 7"/><path d="M11.5 6a9 9 0 0 1 0 12"/><path d="M15 3.5a13 13 0 0 1 0 17"/></svg>
+      <svg class="chipsvg" viewBox="0 0 44 34" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e2a8"/><stop offset=".5" stop-color="#c9a45c"/><stop offset="1" stop-color="#8f6c2c"/></linearGradient></defs><rect x="1" y="1" width="42" height="32" rx="6" fill="url(#cg)"/><path d="M1 12h13M1 22h13M30 12h13M30 22h13M14 1v32M30 1v32M14 17h16" stroke="#6b5020" stroke-opacity=".55" stroke-width="1.2" fill="none"/></svg></span>
+    </div>
+    <div class="name" id="owner">NGUYỄN ANH DŨNG</div>
+    <div class="bal" id="balLbl">Tiền thật chính chủ</div>
+    <div class="big" id="balance">0 ₫</div>
+
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card two" id="statCard">
+    <div class="stat"><small>Tổng tiền vào</small><b class="in" id="totIn">0 ₫</b></div>
+    <div class="stat"><small>Tổng chi ra</small><b class="out" id="totOut">0 ₫</b></div>
+    <div class="stat wide" id="advStat" hidden><small>⏳ Ứng tiền trước còn dùng<span id="advUsed" class="out" style="display:block;font-weight:600"></span></small><b id="totAdv">0 ₫</b></div>
+  </section>
+
+  <section class="card" id="schedCard">
+    <h2><span>Sắp đến hạn</span><small id="schedCount"></small></h2>
+    <div id="sched"></div>
+  </section>
+
+  <section class="card" id="recentCard">
+    <h2><span>Gần đây</span><small id="recentNote"></small></h2>
+    <div id="recent"></div>
+    <button type="button" class="addacc" id="repOpen">📊 Báo cáo · lọc theo ngày · xuất Excel</button>
+  </section>
+  <i id="accAnchor" hidden></i>
+  <section class="card" id="accCard">
+    <h2><span>Tài khoản</span><small id="accCount"></small></h2>
+    <div id="accList"></div>
+    <button class="addacc" id="accAdd">+ Thêm tài khoản ngân hàng / ví</button>
+  </section>
+
+  <section class="card" id="budgetCard" hidden>
+    <h2><span id="budgetTitle">Ngân sách tháng</span><small id="budgetDays"></small></h2>
+    <div class="bline"><span>Đã chi <b id="bSpent">0</b></span><span>Hạn mức <b id="bLimit">0</b></span></div>
+    <div class="meter" id="bMeter"><span id="bFill"></span></div>
+    <div class="note" id="bNote" style="margin:0"></div>
+  </section>
+
+  <section class="card" id="filterCard">
+    <h2>Lọc theo ngày</h2>
+    <div class="seg" id="seg">
+      <button data-v="all" class="on">Tất cả</button>
+      <button data-v="out">Khoản chi</button>
+      <button data-v="in">Khoản thu</button>
+    </div>
+    <label style="margin-bottom:10px">Tài khoản<select id="accF"></select></label>
+    <div class="dates">
+      <label>Từ ngày<input type="date" id="from"></label>
+      <label>Đến ngày<input type="date" id="to"></label>
+    </div>
+    <div class="pre" id="pre">
+      <button data-p="today">Hôm nay</button>
+      <button data-p="7">7 ngày</button>
+      <button data-p="month">Tháng này</button>
+      <button data-p="last">Tháng trước</button>
+      <button data-p="year">Năm nay</button>
+      <button data-p="all">Tất cả</button>
+    </div>
+    <button type="button" class="addacc" id="expOpen" style="margin:12px 0 0">📊 Xuất sao kê ra file Excel</button>
+    <div class="sum">
+      <div><small>Thu trong kỳ</small><b class="in" id="pIn">0</b></div>
+      <div><small>Chi trong kỳ</small><b class="out" id="pOut">0</b></div>
+      <div><small>Chênh lệch</small><b id="pDiff">0</b></div>
+    </div>
+    <div id="cats"></div>
+  </section>
+
+  <section class="card" id="chartCard">
+    <h2>Thu chi 6 tháng <small>Chạm cột để xem tháng đó</small></h2>
+    <div class="chart" id="chart"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="card" id="listCard">
+    <h2 id="listTitle">Giao dịch</h2>
+    <input class="search" id="q" type="search" placeholder="Tìm theo ghi chú, danh mục, nguồn tiền" autocomplete="off">
+    <div id="list"></div>
+  </section>
+</main>
+
+<button class="fab" id="addBtn">+ Thêm</button>
+
+<!-- Thêm / sửa giao dịch -->
+<div class="mask" id="formMask">
+  <form class="sheet" id="form">
+    <h3><span id="formTitle">Thêm giao dịch</span><button type="button" class="x" data-close>×</button></h3>
+    <div class="typ" id="typ">
+      <button type="button" data-t="in" class="in">Tiền vào</button>
+      <button type="button" data-t="out" class="out on">Chi ra</button>
+      <button type="button" data-t="tr" class="tr">Chuyển tiền</button>
+    </div>
+    <div class="f"><label>Số tiền (₫)<input id="amt" class="amt" inputmode="numeric" autocomplete="off" placeholder="0"></label></div>
+    <div class="f"><label id="accLbl">Trả bằng</label><div class="cats accpick" id="accPick"></div></div>
+    <div class="f" id="toRow"><label>Chuyển đến</label><div class="cats accpick" id="toPick"></div></div>
+    <div class="f" id="catRow"><label>Danh mục</label><div class="cats" id="catPick"></div></div>
+    <div class="f" id="srcRow"><label>Nguồn tiền (nhận từ ai / từ đâu)<input id="src" list="srcList" maxlength="40" autocomplete="off" placeholder="Ví dụ: Công ty ABC, khách hàng, gia đình…"></label><datalist id="srcList"></datalist></div>
+    <div class="f"><label>Ghi chú<input id="note" maxlength="80" placeholder="Ví dụ: cà phê sáng"></label></div>
+    <div class="f"><label>Ngày<input type="date" id="date"></label></div>
+    <div class="act">
+      <button type="button" class="btn d" id="delBtn">Xóa</button>
+      <button type="submit" class="btn p">Lưu</button>
+    </div>
+  </form>
+</div>
+
+<!-- Cài đặt -->
+<div class="mask" id="setMask">
+  <div class="sheet">
+    <h3><span>Cài đặt</span><button type="button" class="x" data-close>×</button></h3>
+    <h4 style="margin-top:0">Thông tin chung</h4>
+    <div class="ovw" id="ovw"></div>
+    <button class="btn p" id="accMgr" type="button" style="margin-bottom:6px">🏦 Ngân hàng, tiền mặt, thẻ tín dụng, ứng tiền</button>
+    <label class="chk"><input type="checkbox" id="hideAcc"> Hiện danh sách tài khoản ở màn hình chính</label>
+    <button class="btn g" id="stkOpen" type="button" style="margin-top:4px">📈 Tài khoản chứng khoán</button>
+
+    <h4 style="display:flex;justify-content:space-between"><span>Thanh toán tự động</span><small id="autoCount" style="color:var(--mute);font-weight:400"></small></h4>
+    <div id="autoList"></div>
+    <button class="addacc" id="autoAdd" type="button">+ Thêm khoản thanh toán tự động</button>
+
+    <h4>Cá nhân</h4>
+    <div class="f"><label>Tên người dùng (hiện trên thẻ)<input id="sOwner" maxlength="28" placeholder="Nhập tên của bạn"></label></div>
+
+    <h4>Giao diện</h4>
+    <div class="seg" id="modeSeg" style="grid-template-columns:1fr 1fr"><button type="button" data-m="light">☀️ Nền sáng ngà</button><button type="button" data-m="dark">🌙 Nền tối</button></div>
+
+    <h4>Màu thẻ</h4>
+    <div class="sw" id="sw"></div>
+
+    <h4>Hình nền</h4>
+    <div class="bgprev" id="bgPrev">Chưa chọn hình nền</div>
+    <div class="row2">
+      <button class="btn p" id="bgPick">Chọn ảnh</button>
+      <button class="btn g" id="bgClear">Bỏ hình nền</button>
+    </div>
+    <input type="file" id="bgFile" accept="image/*" hidden>
+    <label style="margin-top:10px">Độ phủ màu lên hình nền (giúp chữ dễ đọc)<input type="range" id="bgDim" min="20" max="90" step="5"></label>
+
+    <h4>Ngân sách chi mỗi tháng</h4>
+    <div class="f"><label>Hạn mức (₫), để trống nếu không dùng<input id="sBudget" inputmode="numeric" placeholder="Ví dụ: 5.000.000"></label></div>
+
+    <h4>Bảo mật</h4>
+    <p class="note" id="pinState"></p>
+    <div class="row2" id="secRow">
+      <button class="btn p" id="pinSet">Đổi mật khẩu</button>
+      <button class="btn g" id="bioToggle">Bật vân tay</button>
+    </div>
+
+    <label class="chk"><input type="checkbox" id="autoHide"> Tự ẩn số tiền mỗi lần mở app</label>
+    <label class="chk"><input type="checkbox" id="secShot"> Chặn chụp màn hình &amp; quay màn hình</label>
+    <p class="note" style="margin-top:0">Bật để người khác hoặc app lạ không chụp được số dư. Tắt khi anh cần chụp màn hình.</p>
+
+    <label class="chk" style="margin-top:8px"><input type="checkbox" id="sndOn"> Âm thanh 3D khi mở khóa</label>
+
+    <h4>Dữ liệu</h4>
+    <button class="btn g" id="bkOpen">Sao lưu &amp; khôi phục</button>
+    <p class="note ver" style="text-align:center;margin-top:18px"></p>
+  </div>
+</div>
+
+<!-- Tài khoản -->
+<div class="mask" id="accMask">
+  <form class="sheet" id="accForm">
+    <h3><span id="accTitle">Thêm tài khoản</span><button type="button" class="x" data-close>×</button></h3>
+    <div class="f"><label>Ngân hàng / loại ví<select id="aBank"></select></label><div class="note" id="aFull" style="margin:6px 2px 0"></div></div>
+    <div class="f" id="kindRow"><label>Loại</label><div class="cats" id="aKind"></div></div>
+    <div class="f"><label>Tên hiển thị<input id="aName" maxlength="34" placeholder=""></label></div>
+    <div class="f"><label>4 số cuối tài khoản / thẻ (không bắt buộc)<input id="aLast" inputmode="numeric" maxlength="4" placeholder="1234"></label></div>
+    <div class="f" id="limRow"><label><span id="limLbl">Hạn mức thẻ (₫)</span><input id="aLimit" inputmode="numeric" placeholder="Ví dụ: 50.000.000"></label></div>
+    <div class="row2 f" id="cardDays">
+      <label><span id="dueLbl">📅 Ngày thanh toán thẻ (hạn chót mỗi tháng)</span><select id="aDue"></select></label>
+      <label id="stmtLbl">🧾 Ngày chốt sao kê (mỗi tháng)<select id="aStmt"></select></label>
+    </div>
+    <div class="f" id="dateRow"><label><span id="aDateLbl">Ngày phải trả</span><input type="date" id="aDate"></label></div>
+    <div class="f"><label><span id="aBalLbl">Số dư hiện tại (₫)</span><input id="aBal" class="amt" inputmode="numeric" placeholder="0"></label></div>
+    <label class="chk"><input type="checkbox" id="aHide"> Ẩn số dư tài khoản này</label>
+    <p class="note" id="aHint"></p>
+    <div class="act">
+      <button type="button" class="btn d" id="aDel">Xóa</button>
+      <button type="submit" class="btn p">Lưu</button>
+    </div>
+  </form>
+</div>
+
+<!-- Báo cáo -->
+<div class="mask" id="repMask">
+  <div class="sheet rep" id="repBox">
+    <h3><span>Báo cáo</span><button type="button" class="x" data-close>×</button></h3>
+  </div>
+</div>
+
+<!-- Quản lý tài khoản (khi đã ẩn khỏi màn hình chính) -->
+<div class="mask" id="accMgrMask">
+  <div class="sheet" id="accMgrBox">
+    <h3><span>Ngân hàng &amp; tiền mặt</span><button type="button" class="x" data-close>×</button></h3>
+    <p class="note" style="margin-top:-6px">Chạm vào một mục để sửa tên ngân hàng, số dư, hạn mức thẻ tín dụng, ứng tiền. Nút "+ Mục con" để thêm thẻ tín dụng / ứng tiền / tiết kiệm của cùng ngân hàng.</p>
+  </div>
+</div>
+
+<!-- Chứng khoán -->
+<div class="mask" id="stkMask">
+  <div class="sheet">
+    <h3><span>Chứng khoán</span><button type="button" class="x" data-close>×</button></h3>
+    <div class="ovw" id="stkSum"></div>
+    <div id="stkList"></div>
+    <button class="addacc" id="stkAdd" type="button">+ Thêm tài khoản chứng khoán</button>
+    <p class="note">App không có mạng nên không tự lấy giá. Nhập "Giá hiện tại" khi muốn xem lãi/lỗ; để trống thì tính theo giá mua.</p>
+  </div>
+</div>
+<div class="mask" id="skaMask">
+  <form class="sheet" id="skaForm">
+    <h3><span id="skaTitle">Tài khoản chứng khoán</span><button type="button" class="x" data-close>×</button></h3>
+    <div class="f"><label>Công ty chứng khoán<select id="skaBroker"></select></label></div>
+    <div class="f"><label>Tên hiển thị<input id="skaName" maxlength="34" placeholder="Ví dụ: SSI của tôi"></label></div>
+    <div class="f"><label>4 số cuối số tài khoản (không bắt buộc)<input id="skaLast" inputmode="numeric" maxlength="4" placeholder="1234"></label></div>
+    <div class="f"><label>Tiền mặt trong tài khoản CK (₫, không bắt buộc)<input id="skaCash" inputmode="numeric" placeholder="0"></label></div>
+    <label class="chk"><input type="checkbox" id="skaHide"> Ẩn số tiền tài khoản này</label>
+    <div class="act"><button type="button" class="btn d" id="skaDel">Xóa</button><button type="submit" class="btn p">Lưu</button></div>
+  </form>
+</div>
+<div class="mask" id="skhMask">
+  <form class="sheet" id="skhForm">
+    <h3><span id="skhTitle">Mã chứng khoán</span><button type="button" class="x" data-close>×</button></h3>
+    <div class="row2 f">
+      <label>Mã CK<input id="skhCode" maxlength="10" autocapitalize="characters" placeholder="VD: FPT" style="text-transform:uppercase;font-weight:700"></label>
+      <label>Số lượng đang giữ<input id="skhQty" inputmode="numeric" placeholder="0"></label>
+    </div>
+    <div class="row2 f">
+      <label>Giá mua (₫/cp)<input id="skhCost" inputmode="numeric" placeholder="VD: 125.000"></label>
+      <label>Giá hiện tại (₫/cp)<input id="skhPrice" inputmode="numeric" placeholder="Không bắt buộc"></label>
+    </div>
+    <div class="f"><label>Ghi chú<input id="skhNote" maxlength="60" placeholder="Ví dụ: mua dài hạn"></label></div>
+    <p class="note" id="skhCalc"></p>
+    <div id="skhTrade">
+      <h4>Mua thêm / Bán bớt</h4>
+      <div class="seg" id="skhSide" style="grid-template-columns:1fr 1fr"><button type="button" data-s="buy" class="on">Mua thêm</button><button type="button" data-s="sell">Bán bớt</button></div>
+      <div class="row2 f"><label>Số lượng<input id="skhTQty" inputmode="numeric" placeholder="0"></label><label>Giá (₫/cp)<input id="skhTPrice" inputmode="numeric" placeholder="0"></label></div>
+      <button type="button" class="btn g" id="skhApply" style="margin-bottom:10px">Ghi lệnh</button>
+    </div>
+    <div class="act"><button type="button" class="btn d" id="skhDel">Xóa mã</button><button type="submit" class="btn p">Lưu</button></div>
+  </form>
+</div>
+
+<!-- Thanh toán tự động -->
+<div class="mask" id="autoMask">
+  <form class="sheet" id="autoForm">
+    <h3><span id="auTitle">Thanh toán tự động</span><button type="button" class="x" data-close>×</button></h3>
+    <div class="f"><label>Loại khoản</label><div class="cats" id="auType"></div></div>
+    <div class="f"><label>Tên khoản<input id="auName" maxlength="40" placeholder="Ví dụ: Điện EVN nhà"></label></div>
+    <div class="f"><label>Trừ tiền từ tài khoản / thẻ</label><div class="cats accpick" id="auAcc"></div></div>
+    <div class="row2 f">
+      <label>Ngày trừ tiền hằng tháng<select id="auDay"></select></label>
+      <label>Số tiền dự kiến (₫)<input id="auAmt" inputmode="numeric" placeholder="Không bắt buộc"></label>
+    </div>
+    <p class="note">Đến ngày, app nhắc trong Lịch thanh toán. Bấm "Ghi chi" để ghi khoản chi đúng số tiền thực tế đã trừ.</p>
+    <div class="act">
+      <button type="button" class="btn d" id="auDel">Xóa</button>
+      <button type="submit" class="btn p">Lưu</button>
+    </div>
+  </form>
+</div>
+
+<!-- Xuất sao kê -->
+<div class="mask" id="expMask">
+  <form class="sheet" id="expForm">
+    <h3><span>Xuất sao kê Excel</span><button type="button" class="x" data-close>×</button></h3>
+    <div class="f"><label>Tài khoản / ngân hàng<select id="exAcc"></select></label></div>
+    <div class="f"><label>Loại giao dịch</label>
+      <div class="seg" id="exType" style="margin:4px 0 0"><button type="button" data-v="all" class="on">Thu &amp; chi</button><button type="button" data-v="in">Chỉ thu</button><button type="button" data-v="out">Chỉ chi</button></div></div>
+    <div class="dates f"><label>Từ ngày<input type="date" id="exFrom"></label><label>Đến ngày<input type="date" id="exTo"></label></div>
+    <div class="pre" id="exPre" style="margin:0 0 12px"><button type="button" data-p="month">Tháng này</button><button type="button" data-p="last">Tháng trước</button><button type="button" data-p="3m">3 tháng</button><button type="button" data-p="year">Năm nay</button><button type="button" data-p="all">Tất cả</button></div>
+    <p class="note" id="exInfo"></p>
+    <button type="submit" class="btn p">Xuất file Excel</button>
+    <p class="note">File .xlsx mở bằng Excel, Google Sheets hoặc WPS. Trên điện thoại, chọn nơi lưu (ví dụ thư mục Tải xuống) rồi bấm Lưu.</p>
+  </form>
+</div>
+
+<!-- Sao lưu -->
+<div class="mask" id="bkMask">
+  <div class="sheet">
+    <h3><span>Sao lưu &amp; khôi phục</span><button type="button" class="x" data-close>×</button></h3>
+    <p class="note">Dữ liệu chỉ lưu trong máy. Nên sao lưu định kỳ (gửi qua Zalo, Gmail, Drive…) để không mất khi đổi máy hoặc gỡ app.</p>
+    <button class="btn p" id="shareBtn">Gửi bản sao lưu</button>
+    <p class="note">Khôi phục: dán nội dung bản sao lưu vào ô dưới.</p>
+    <textarea id="bkText" placeholder="Dán bản sao lưu vào đây"></textarea>
+    <div class="act"><button class="btn g" id="copyBtn">Chép</button><button class="btn p" id="restoreBtn">Khôi phục</button></div>
+  </div>
+</div>
+
+<!-- Màn hình chào -->
+<div class="splash show" id="splash">
+  <div class="brand" id="spBrand">Ví yun0213</div>
+  <div class="name" id="spOwner">NGUYỄN ANH DŨNG</div>
+  <div class="note ver"></div>
+</div>
+
+<!-- Khóa PIN -->
+<div class="lock" id="lock">
+  <div class="brand" id="lkBrand" style="font-size:26px">Ví yun0213</div>
+  <div class="name" id="lkOwner">NGUYỄN ANH DŨNG</div>
+  <div class="dots" id="dots"></div>
+  <div class="lockmsg" id="lockMsg">Nhập mật khẩu</div>
+  <div class="pad" id="pad">
+    <button>1</button><button>2</button><button>3</button>
+    <button>4</button><button>5</button><button>6</button>
+    <button>7</button><button>8</button><button>9</button>
+    <button class="ghost" data-k="cancel" id="padCancel">Hủy</button><button>0</button><button class="ghost" data-k="del">Xóa</button>
+  </div>
+  <button class="biobtn" id="bioBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7.5 4.6A8 8 0 0 1 20 11v1.5"/><path d="M4 9.5a8 8 0 0 1 1.4-2.7"/><path d="M4 13v-1a8 8 0 0 1 .1-1"/><path d="M8 20a14 14 0 0 1-1.5-6.5V12a5.5 5.5 0 0 1 11 0v1"/><path d="M12 12v2a13 13 0 0 0 2.2 7"/><path d="M9.3 16.5A16 16 0 0 0 11 21"/><path d="M17.5 16a18 18 0 0 1-.6 4"/></svg><span>Mở bằng vân tay</span></button>
+  <button class="ghost forgot" id="forgot">Quên mật khẩu?</button>
+  <p class="note" id="forgotMsg" hidden style="max-width:320px;text-align:center">Mật khẩu không lấy lại được, vì dữ liệu chỉ nằm trong máy. Cách duy nhất: gỡ app, cài lại, rồi khôi phục từ bản sao lưu đã gửi qua LINE/Zalo.</p>
+</div>
+
+<div class="toast" id="toast"><span id="toastMsg"></span><button id="undoBtn">Hoàn tác</button></div>
+
+<script>
+{
+const KEY = 'vicanhan.v1';
+const CATS = {
+  out: [['Ăn uống','🍜'],['Đi lại','⛽'],['Mua sắm','🛍️'],['Hóa đơn','🧾'],['Nhà cửa','🏠'],['Sức khỏe','💊'],['Giải trí','🎬'],['Học tập','📚'],['Gia đình','👪'],['Khác','📌']],
+  in: [['Lương','💼'],['Thưởng','🎁'],['Bán hàng','🏪'],['Được cho','💝'],['Lãi','📈'],['Khác','💰']]
+};
+const BANK_GROUPS = [
+  ['Tiền mặt & ví điện tử', [
+    ['Tiền mặt','Tiền mặt trong ví','₫'],['Ví MoMo','Ví điện tử MoMo','MO'],['Ví ZaloPay','Ví điện tử ZaloPay','ZP'],
+    ['Ví ShopeePay','Ví điện tử ShopeePay','SP'],['Ví VNPay','Ví điện tử VNPay','VNP'],['Viettel Money','Ví Viettel Money','VTM']]],
+  ['Ngân hàng trong nước', [
+    ['Vietcombank','Ngân hàng TMCP Ngoại thương Việt Nam','VCB'],['VietinBank','Ngân hàng TMCP Công Thương Việt Nam','CTG'],
+    ['BIDV','Ngân hàng TMCP Đầu tư và Phát triển Việt Nam','BIDV'],['Agribank','Ngân hàng Nông nghiệp và Phát triển Nông thôn','AGR'],
+    ['Techcombank','Ngân hàng TMCP Kỹ Thương Việt Nam','TCB'],['MB Bank','Ngân hàng TMCP Quân đội','MB'],
+    ['ACB','Ngân hàng TMCP Á Châu','ACB'],['VPBank','Ngân hàng TMCP Việt Nam Thịnh Vượng','VPB'],
+    ['TPBank','Ngân hàng TMCP Tiên Phong','TPB'],['Sacombank','Ngân hàng TMCP Sài Gòn Thương Tín','STB'],
+    ['SHB','Ngân hàng TMCP Sài Gòn – Hà Nội (không phải Shinhan)','SHB'],['VIB','Ngân hàng TMCP Quốc tế Việt Nam','VIB'],
+    ['HDBank','Ngân hàng TMCP Phát triển TP. Hồ Chí Minh','HDB'],['SeABank','Ngân hàng TMCP Đông Nam Á','SSB'],
+    ['LPBank','Ngân hàng TMCP Lộc Phát Việt Nam (trước là LienVietPostBank)','LPB'],['MSB','Ngân hàng TMCP Hàng Hải Việt Nam','MSB'],
+    ['OCB','Ngân hàng TMCP Phương Đông','OCB'],['Eximbank','Ngân hàng TMCP Xuất Nhập khẩu Việt Nam','EIB'],
+    ['Nam A Bank','Ngân hàng TMCP Nam Á','NAB'],['Bac A Bank','Ngân hàng TMCP Bắc Á','BAB'],
+    ['ABBANK','Ngân hàng TMCP An Bình','ABB'],['PVcomBank','Ngân hàng TMCP Đại Chúng Việt Nam','PVC'],
+    ['NCB','Ngân hàng TMCP Quốc Dân','NCB'],['Kienlongbank','Ngân hàng TMCP Kiên Long','KLB'],
+    ['VietABank','Ngân hàng TMCP Việt Á','VAB'],['BVBank','Ngân hàng TMCP Bản Việt','BVB'],
+    ['VietBank','Ngân hàng TMCP Việt Nam Thương Tín','VBB'],['Saigonbank','Ngân hàng TMCP Sài Gòn Công Thương','SGB'],
+    ['BaoViet Bank','Ngân hàng TMCP Bảo Việt','BVB'],['PGBank','Ngân hàng TMCP Thịnh vượng và Phát triển','PGB'],
+    ['SCB','Ngân hàng TMCP Sài Gòn','SCB'],['Vikki Bank','Ngân hàng số Vikki (trước là DongA Bank)','VIK'],
+    ['MBV','Ngân hàng Việt Nam Hiện Đại (trước là OceanBank)','MBV'],['VCBNeo','Ngân hàng Ngoại thương Công nghệ số (trước là CBBank)','NEO'],
+    ['GPBank','Ngân hàng Kỷ Nguyên Thịnh Vượng','GPB'],['Cake','Ngân hàng số Cake by VPBank','CK'],['Timo','Ngân hàng số Timo','TM']]],
+  ['Ngân hàng nước ngoài', [
+    ['Shinhan Bank','Ngân hàng TNHH MTV Shinhan Việt Nam (Hàn Quốc)','SHIN'],['Woori Bank','Ngân hàng Woori Việt Nam (Hàn Quốc)','WR'],
+    ['HSBC','Ngân hàng HSBC Việt Nam','HSBC'],['Standard Chartered','Ngân hàng Standard Chartered Việt Nam','SC'],
+    ['UOB','Ngân hàng UOB Việt Nam (Singapore)','UOB'],['CIMB','Ngân hàng CIMB Việt Nam (Malaysia)','CIMB'],
+    ['Public Bank','Ngân hàng Public Bank Việt Nam (Malaysia)','PBV'],['Hong Leong','Ngân hàng Hong Leong Việt Nam (Malaysia)','HL']]],
+  ['Khác', [['Thẻ tín dụng','Thẻ tín dụng','TD'],['Khác','Ngân hàng / tài khoản khác','•']]]
+];
+const BANKINFO = {}; for (const [, list] of BANK_GROUPS) for (const [s, f, ab] of list) BANKINFO[s] = { full: f, ab };
+const BANKS = Object.keys(BANKINFO);
+const COLORS = ['#8f6c2c','#1f7a5a','#1d4f9a','#7a1f3d','#5b3b8c','#2f6f7a','#9a4a1d','#3d5a2a','#6b6f78','#a0303a'];
+const ICON = {}; for (const t in CATS) for (const [c, e] of CATS[t]) ICON[t + c] = e;
+const THEMES = [['gold','Đen nhám'],['platinum','Bạch kim'],['emerald','Lục bảo'],['ruby','Hồng ngọc'],['sapphire','Lam ngọc']];
+const TBG = {gold:'linear-gradient(140deg,#2a2a2f,#0e0e10)',platinum:'linear-gradient(140deg,#5a5f69,#17181b)',emerald:'linear-gradient(140deg,#13594a,#061c18)',ruby:'linear-gradient(140deg,#6b1428,#21050c)',sapphire:'linear-gradient(140deg,#1d3f8a,#081332)'};
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => ymd(new Date());
+const money = n => Math.round(n).toLocaleString('vi-VN') + ' ₫';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+const fmt = s => s ? s.split('-').reverse().join('/') : '';
+const WD = ['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
+const dayLabel = s => { const [y,m,d] = s.split('-').map(Number); const dt = new Date(y, m-1, d);
+  const yd = ymd(new Date(Date.now() - 864e5));
+  return (s === today() ? 'Hôm nay' : s === yd ? 'Hôm qua' : WD[dt.getDay()]) + ', ' + pad(d) + '/' + pad(m) + '/' + y; };
+const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } } };
+
+let items = ls.get(KEY, []); if (!Array.isArray(items)) items = [];
+const BRAND = 'Ví yun0213';
+const S = Object.assign({ autoHide: true, hideAcc: true, sound: true, noShot: true, mode: 'light', owner: 'NGUYỄN ANH DŨNG', theme: 'gold', dim: 60, budget: 0, pin: '', pinLen: 4, bio: false, hide: false }, ls.get(KEY + '.s', {}));
+let bgImg = ls.get(KEY + '.bg', '');
+let accs = ls.get(KEY + '.acc', null);
+if (!Array.isArray(accs) || !accs.length) accs = [{ id: 'cash', bank: 'Tiền mặt', name: 'Tiền mặt', last: '', init: 0, color: COLORS[0] }];
+for (const it of items) if (!it.acc) it.acc = 'cash';
+const saveAcc = () => ls.set(KEY + '.acc', accs);
+for (const a of accs) { if (!a.kind) a.kind = 'pay'; if (a.kind === 'adv' && !a.due && a.dueDate) { a.due = +a.dueDate.slice(8, 10); a.dueDate = ''; } }
+const KINDS = { pay: ['Thanh toán', '💳'], save: ['Tiết kiệm', '🏦'], credit: ['Thẻ tín dụng', '💎'], adv: ['Ứng tiền trước', '⏳'] };
+const isDebt = a => a.kind === 'credit' || a.kind === 'adv';
+const isWallet = b => b === 'Tiền mặt' || b.startsWith('Ví ') || b === 'Viettel Money';
+let autos = ls.get(KEY + '.auto', []); if (!Array.isArray(autos)) autos = [];
+const saveAuto = () => ls.set(KEY + '.auto', autos);
+const AUTO_TYPES = [['Điện', '⚡'], ['Nước', '💧'], ['Internet', '🌐'], ['Truyền hình', '📺'], ['Điện thoại', '📱'], ['Bảo hiểm', '🛡️'], ['Học phí', '📚'], ['Trả góp', '🧾'], ['Khác', '🔁']];
+const AUTO_ICON = Object.fromEntries(AUTO_TYPES);
+const dim = (y, m) => new Date(y, m + 1, 0).getDate();
+const dayIn = (y, m, d) => new Date(y, m, Math.min(d, dim(y, m)));
+const T0 = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+const daysTo = d => Math.round((d - T0()) / 864e5);
+const dd = d => pad(d.getDate()) + '/' + pad(d.getMonth() + 1);
+const parseD = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+function cardDates(a) {
+  const t = T0(), y = t.getFullYear(), m = t.getMonth(); let stmt = null, due = null;
+  for (let k = -2; k <= 3; k++) {
+    const s = dayIn(y, m + k, a.stmt), d = a.due > a.stmt ? dayIn(y, m + k, a.due) : dayIn(y, m + k + 1, a.due);
+    if (!stmt && s >= t) stmt = s;
+    if (!due && d >= t) due = d;
+  }
+  return { stmt, due };
+}
+function autoNext(x) {
+  const t = T0(), y = t.getFullYear(), m = t.getMonth(), key = ymd(t).slice(0, 7), cur = dayIn(y, m, x.day);
+  if (x.paid === key) return { date: dayIn(y, m + 1, x.day), pending: false };
+  return { date: cur, pending: cur <= t };
+}
+function nextMonthly(day) { const t = T0(), y = t.getFullYear(), m = t.getMonth(), d = dayIn(y, m, day); return d >= t ? d : dayIn(y, m + 1, day); }
+const cdText = n => n < 0 ? 'Quá ' + (-n) + ' ngày' : n === 0 ? 'Hôm nay' : n === 1 ? 'Ngày mai' : 'Còn ' + n + ' ngày';
+const cdCls = n => n <= 1 ? 'hot' : n <= 5 ? 'warm' : 'ok';
+const kmoney = n => n >= 1e9 ? (n / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' tỷ' : n >= 1e6 ? (n / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' tr' : money(n);
+const accById = id => accs.find(a => a.id === id) || accs[0];
+const initials = a => (BANKINFO[a.bank] || {}).ab || a.bank.replace(/[^A-Za-zÀ-ỹ0-9 ]/g, '').split(' ').map(w => w[0]).join('').slice(0, 3).toUpperCase();
+function accBalance(id) {
+  let b = accById(id).init || 0;
+  for (const it of items) {
+    if (it.type === 'in' && it.acc === id) b += it.amount;
+    else if (it.type === 'out' && it.acc === id) b -= it.amount;
+    else if (it.type === 'tr') { if (it.acc === id) b -= it.amount; if (it.to === id) b += it.amount; }
+  }
+  return b;
+}
+const save = () => { if (!ls.set(KEY, items)) toast('Không lưu được dữ liệu'); };
+const saveS = () => ls.set(KEY + '.s', S);
+const hm = n => S.hide ? '•••••• ₫' : money(n);
+
+let filter = Object.assign({ type: 'all', acc: '', from: '', to: '', preset: 'month' }, ls.get(KEY + '.f', {}));
+let query = '';
+
+function setPreset(p) {
+  const n = new Date(), y = n.getFullYear(), m = n.getMonth();
+  if (p === 'today') { filter.from = filter.to = today(); }
+  else if (p === '7') { filter.from = ymd(new Date(y, m, n.getDate() - 6)); filter.to = today(); }
+  else if (p === 'month') { filter.from = ymd(new Date(y, m, 1)); filter.to = ymd(new Date(y, m + 1, 0)); }
+  else if (p === 'last') { filter.from = ymd(new Date(y, m - 1, 1)); filter.to = ymd(new Date(y, m, 0)); }
+  else if (p === 'year') { filter.from = y + '-01-01'; filter.to = y + '-12-31'; }
+  else { filter.from = ''; filter.to = ''; }
+  filter.preset = p;
+}
+if (filter.preset && filter.preset !== 'custom') setPreset(filter.preset);
+
+/* ---------- Giao diện cá nhân ---------- */
+function applyLook() {
+  document.documentElement.dataset.th = S.theme;
+  document.documentElement.dataset.mode = S.mode;
+  try { if (window.Android && Android.setBars) Android.setBars(S.mode === 'light'); } catch (e) {}
+  try { if (window.Android && Android.setSecure) Android.setSecure(S.noShot !== false); } catch (e) {}
+  const r = document.documentElement.style;
+  r.setProperty('--dim', (S.dim / 100).toFixed(2));
+  r.setProperty('--bgimg', bgImg ? `url("${bgImg}")` : 'none');
+  for (const id of ['owner','spOwner','lkOwner']) $(id).textContent = S.owner || '';
+  $('eyeS').style.display = S.hide ? '' : 'none';
+}
+
+/* ---------- Vẽ màn hình chính ---------- */
+function render() {
+  ls.set(KEY + '.f', filter);
+  let tin = 0, tout = 0;
+  for (const it of items) { if (it.type === 'in') tin += it.amount; else if (it.type === 'out') tout += it.amount; }
+  let own = 0, ccDebt = 0, ccLimit = 0, ccHidden = false, adv = 0, advLim = 0, hasAdv = false, hasCc = false;
+  for (const a of accs) { const b = accBalance(a.id);
+    if (a.kind === 'credit') { hasCc = true; ccDebt += Math.max(0, -b); ccLimit += a.limit || 0; ccHidden = ccHidden || a.hidden; }
+    else if (a.kind === 'adv') { hasAdv = true; adv += Math.max(0, -b); advLim += a.limit || 0; }
+    else own += b; }
+  const ccAvail = Math.max(0, ccLimit - ccDebt), mask = v => ccHidden ? '•••••• ₫' : hm(v);
+  $('balance').textContent = hm(own);
+  const advAvail = Math.max(0, advLim - adv), nBank = new Set(accs.filter(a => !isWallet(a.bank)).map(a => a.bank)).size;
+  $('ovw').innerHTML = `<div class="r"><span>💵 Tiền thật chính chủ</span><b>${hm(own)}</b></div>` +
+    (hasCc ? `<div class="r"><span>💎 Thẻ tín dụng</span><b>${ccLimit ? 'Còn dùng ' + mask(ccAvail) : ''}<small class="out">${ccDebt ? 'Dư nợ ' + mask(ccDebt) : 'Không có dư nợ'}</small></b></div>` : '') +
+    (hasAdv ? `<div class="r"><span>⏳ Ứng tiền trước</span><b>Còn dùng ${hm(advAvail)}<small class="out">${adv ? 'Đã dùng ' + hm(adv) : 'Chưa dùng'}</small></b></div>` : '') +
+    (stks.length ? (() => { const t = stkTotals(stks); return `<div class="r"><span>📈 Chứng khoán</span><b>${hm(t.value)}<small class="${t.pl >= 0 ? 'pos' : 'neg'}">${S.hide ? '•••' : 'Lãi/lỗ ' + plText(t.pl, t.pct, false)}</small></b></div>`; })() : '') +
+    `<div class="r"><span>🏦 Ngân hàng / tài khoản</span><b>${nBank} ngân hàng · ${accs.length} mục</b></div>`;
+  $('advStat').hidden = !hasAdv; $('totAdv').textContent = hm(Math.max(0, advLim - adv)); $('advUsed').textContent = adv ? 'Đã dùng ' + hm(adv) : '';
+  $('accCount').textContent = accs.length + ' tài khoản';
+  renderAccounts(); renderSchedule(); renderRecent();
+  if (filter.acc && !accs.some(a => a.id === filter.acc)) filter.acc = '';
+  $('accF').innerHTML = '<option value="">Tất cả tài khoản</option>' + accs.map(a => `<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('');
+  $('accF').value = filter.acc;
+  $('totIn').textContent = hm(tin);
+  $('totOut').textContent = hm(tout);
+
+  // Ngân sách tháng
+  const now = new Date(), mKey = ymd(now).slice(0, 7);
+  const spent = items.filter(i => i.type === 'out' && i.date.startsWith(mKey)).reduce((s, i) => s + i.amount, 0);
+  $('budgetCard').hidden = !(S.budget > 0);
+  if (S.budget > 0) {
+    const last = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), left = last - now.getDate() + 1;
+    const pct = spent / S.budget * 100, remain = S.budget - spent;
+    $('budgetTitle').textContent = 'Ngân sách tháng ' + (now.getMonth() + 1) + '/' + now.getFullYear();
+    $('budgetDays').textContent = 'Còn ' + left + ' ngày';
+    $('bSpent').textContent = money(spent); $('bLimit').textContent = money(S.budget);
+    $('bFill').style.width = Math.min(100, pct).toFixed(1) + '%';
+    $('bMeter').className = 'meter' + (pct > 100 ? ' over' : pct >= 80 ? ' warn' : '');
+    $('bNote').textContent = remain >= 0
+      ? `Còn được chi ${money(remain)}, khoảng ${money(remain / left)} mỗi ngày.`
+      : `Đã vượt ngân sách ${money(-remain)}.`;
+  }
+
+  // Bộ lọc
+  $('from').value = filter.from; $('to').value = filter.to;
+  for (const b of $('seg').children) b.classList.toggle('on', b.dataset.v === filter.type);
+  for (const b of $('pre').children) b.classList.toggle('on', b.dataset.p === filter.preset);
+  const inRange = items.filter(it => (!filter.acc || it.acc === filter.acc || it.to === filter.acc) && (!filter.from || it.date >= filter.from) && (!filter.to || it.date <= filter.to));
+  let pin = 0, pout = 0; const byCat = {}, bySrc = {};
+  for (const it of inRange) {
+    if (it.type === 'in') { pin += it.amount; const k = it.src || it.cat; bySrc[k] = (bySrc[k] || 0) + it.amount; }
+    else if (it.type === 'out') { pout += it.amount; byCat[it.cat] = (byCat[it.cat] || 0) + it.amount; }
+  }
+  $('pIn').textContent = money(pin); $('pOut').textContent = money(pout);
+  $('pDiff').textContent = money(pin - pout);
+  $('pDiff').className = pin - pout < 0 ? 'out' : 'in';
+  const isIn = filter.type === 'in';
+  const rows = Object.entries(isIn ? bySrc : byCat).sort((a, b) => b[1] - a[1]), tot = isIn ? pin : pout;
+  $('cats').innerHTML = rows.length
+    ? `<div class="note" style="margin-top:14px">${isIn ? 'Thu theo nguồn tiền' : 'Chi theo danh mục'}</div>` + rows.slice(0, 8).map(([c, v]) =>
+      `<div class="bar2"><div><span>${isIn ? '💰' : (ICON['out' + c] || '📌')} ${esc(c)}</span><b>${money(v)} · ${Math.round(v / tot * 100)}%</b></div><i><span style="width:${(v / rows[0][1] * 100).toFixed(1)}%"></span></i></div>`).join('')
+    : '';
+
+  renderChart();
+
+  // Danh sách
+  const q = fold(query.trim());
+  const shown = inRange.filter(it => (filter.type === 'all' || it.type === filter.type) && (!q || fold(it.note + ' ' + (it.cat || '') + ' ' + (it.src || '') + ' ' + accById(it.acc).name + (it.to ? ' ' + accById(it.to).name : '')).includes(q)))
+    .sort((a, b) => b.date.localeCompare(a.date) || b.ts - a.ts);
+  const titles = { all: 'Giao dịch', out: 'Khoản chi', in: 'Khoản thu' };
+  const range = filter.from || filter.to ? ` (${fmt(filter.from) || '…'} – ${fmt(filter.to) || '…'})` : '';
+  $('listTitle').textContent = titles[filter.type] + range + ' · ' + shown.length;
+  if (!shown.length) {
+    $('list').innerHTML = `<div class="empty">${!items.length ? 'Chưa có giao dịch. Bấm “+ Thêm” để ghi khoản đầu tiên.' : q ? 'Không tìm thấy giao dịch phù hợp.' : 'Không có giao dịch nào trong khoảng này.'}</div>`;
+    return;
+  }
+  const groups = {};
+  for (const it of shown) (groups[it.date] = groups[it.date] || []).push(it);
+  $('list').innerHTML = Object.keys(groups).map(d => {
+    const g = groups[d]; const net = g.reduce((s, it) => s + (it.type === 'in' ? it.amount : it.type === 'out' ? -it.amount : 0), 0);
+    return `<div class="day"><span>${dayLabel(d)}</span><span>${net >= 0 ? '+' : '−'}${money(Math.abs(net))}</span></div>` +
+      g.map(it => it.type === 'tr' ? `<div class="item" data-id="${esc(it.id)}">
+        <div class="ic tr">🔁</div>
+        <div class="t"><b>${esc(it.note || 'Chuyển tiền')}</b><small>${esc(accById(it.acc).name)} → ${esc(accById(it.to).name)}</small></div>
+        <div class="a tr">${money(it.amount)}</div></div>` : `<div class="item" data-id="${esc(it.id)}">
+        <div class="ic ${it.type}">${ICON[it.type + it.cat] || (it.type === 'in' ? '💰' : '📌')}</div>
+        <div class="t"><b>${esc(it.note || it.cat)}</b><small>${esc(it.cat)} · ${esc(accById(it.acc).name)}${it.src ? ' · từ ' + esc(it.src) : ''}</small></div>
+        <div class="a ${it.type}">${it.type === 'in' ? '+' : '−'}${money(it.amount)}</div></div>`).join('');
+  }).join('');
+}
+
+const EYE_SVG = h => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>${h ? '<path d="M4 4l16 16"/>' : ''}</svg>`;
+function accInfo(a, b) {
+  const parts = [];
+  if (a.last) parts.push('•••• ' + a.last);
+  if (a.kind === 'credit') {
+    if (a.limit) parts.push('Hạn mức ' + kmoney(a.limit) + ' · còn dùng ' + (a.hidden || S.hide ? '•••' : kmoney(Math.max(0, a.limit + b))));
+    const c = cardDates(a); if (a.due) parts.push('Thanh toán ngày ' + a.due + ' hằng tháng' + (c.due ? ' (kỳ tới ' + dd(c.due) + ')' : ''));
+  } else if (a.kind === 'adv') {
+    const used = Math.max(0, -b), hid = a.hidden || S.hide;
+    if (a.limit) parts.push('Hạn mức ' + kmoney(a.limit));
+    parts.push(used ? 'Đã dùng ' + (hid ? '•••' : kmoney(used)) + ' · thanh toán ngày ' + a.due + ' hằng tháng' : 'Chưa dùng');
+  }
+  else if (a.kind === 'save' && a.dueDate) parts.push('Đáo hạn ' + fmt(a.dueDate));
+  else if (!a.last) parts.push(KINDS[a.kind][0]);
+  const au = autos.filter(x => x.acc === a.id).map(x => x.name);
+  if (au.length) parts.push('Tự động: ' + au.join(', '));
+  return parts.join(' · ');
+}
+function renderAccounts() {
+  const groups = new Map();
+  for (const a of accs) { if (!groups.has(a.bank)) groups.set(a.bank, []); groups.get(a.bank).push(a); }
+  $('accList').innerHTML = [...groups].map(([bank, list]) => {
+    const info = BANKINFO[bank] || {};
+    const head = `<div class="ghead" data-bank="${esc(bank)}">
+      <div class="badge" style="background:${esc(list[0].color)}">${esc(initials(list[0]))}</div>
+      <div class="t"><b>${esc(bank)}</b><small>${esc(isWallet(bank) ? (info.full || '') : (info.full || '') + ' · ' + list.length + ' mục')}</small></div>
+      ${isWallet(bank) ? '' : '<button type="button" class="plus" data-addsub="' + esc(bank) + '">+ Mục con</button>'}</div>`;
+    const row = (a, solo) => { const b = accBalance(a.id), d = isDebt(a);
+      const val = a.hidden ? '•••••• ₫' : a.kind === 'adv' ? hm(Math.max(0, (a.limit || 0) + b)) : d ? (b < 0 ? 'Nợ ' + hm(-b) : hm(b)) : hm(b);
+      const inf = solo ? (info.full || '') + (accInfo(a, b) && accInfo(a, b) !== KINDS[a.kind][0] ? ' · ' + accInfo(a, b) : '') : accInfo(a, b);
+      return `<div class="acc sub${solo ? ' solo' : ''}" data-a="${esc(a.id)}">
+        ${solo ? `<div class="badge" style="background:${esc(a.color)}">${esc(initials(a))}</div>` : `<div class="kic">${KINDS[a.kind][1]}</div>`}
+        <div class="nm">${esc(a.name)}</div>
+        <div class="a ${!a.hidden && b < 0 && a.kind !== 'adv' ? 'debt' : ''}">${val}</div>
+        <button class="eye${a.hidden ? ' off' : ''}" data-eye="${esc(a.id)}" aria-label="${a.hidden ? 'Hiện' : 'Ẩn'} số dư ${esc(a.name)}">${EYE_SVG(a.hidden)}</button>
+        ${inf ? `<div class="info">${esc(inf)}</div>` : ''}</div>`; };
+    if (isWallet(bank) && list.length === 1) return '<div class="grp">' + row(list[0], true) + '</div>';
+    return '<div class="grp">' + head + list.map(a => row(a, false)).join('') + '</div>';
+  }).join('');
+}
+function scheduleEvents() {
+  const ev = [];
+  for (const a of accs) {
+    const b = accBalance(a.id);
+    if (a.kind === 'credit' && a.stmt && a.due) {
+      const c = cardDates(a);
+      if (c.due) ev.push({ date: c.due, icon: '💎', title: 'Hạn thanh toán ' + (/thẻ/i.test(a.name) ? a.name : 'thẻ ' + a.name), sub: b < 0 ? 'Dư nợ hiện tại ' + money(-b) : 'Không có dư nợ', kind: 'carddue', acc: a.id, amount: Math.max(0, -b) });
+      if (c.stmt) ev.push({ date: c.stmt, icon: '🧾', title: 'Chốt sao kê ' + (/thẻ/i.test(a.name) ? a.name : 'thẻ ' + a.name), sub: 'Chi tiêu sau ngày này tính vào kỳ sau', kind: 'stmt' });
+    }
+    if (a.kind === 'adv' && a.due && b < 0) ev.push({ date: nextMonthly(a.due), icon: '⏳', title: 'Thanh toán ' + (/ứng/i.test(a.name) ? a.name : 'ứng tiền ' + a.name), sub: 'Đã dùng ' + money(-b) + ' · ngày ' + a.due + ' hằng tháng', kind: 'advdue', acc: a.id, amount: -b });
+    if (a.kind === 'save' && a.dueDate) ev.push({ date: parseD(a.dueDate), icon: '🏦', title: 'Đáo hạn tiết kiệm ' + a.name, sub: 'Số dư ' + money(b), kind: 'save' });
+  }
+  for (const x of autos) { const n = autoNext(x); ev.push({ date: n.date, icon: AUTO_ICON[x.type] || '🔁', title: x.name, sub: 'Tự động trừ từ ' + accById(x.acc).name + (x.amount ? ' · khoảng ' + money(x.amount) : ''), kind: 'auto', auto: x.id, pending: n.pending }); }
+  return ev.filter(e => { const n = daysTo(e.date); return n <= 31 && (n >= 0 || e.pending); }).sort((a, b) => a.date - b.date);
+}
+function renderSchedule() {
+  const ev = scheduleEvents().filter(e => e.pending || daysTo(e.date) <= 7);
+  const soon = ev.filter(e => daysTo(e.date) <= 3 || e.pending).length;
+  $('schedCard').hidden = !ev.length;
+  $('schedCount').textContent = soon ? soon + ' việc cần chú ý' : 'trong 7 ngày';
+  $('sched').innerHTML = ev.length ? ev.map(e => { const n = daysTo(e.date);
+    let btns = '';
+    if (e.kind === 'auto' && e.pending) btns = `<div class="btns"><button class="mini p" data-autopay="${esc(e.auto)}">Ghi chi</button><button class="mini" data-autoskip="${esc(e.auto)}">Bỏ qua tháng này</button></div>`;
+    if ((e.kind === 'carddue' || e.kind === 'advdue') && e.amount > 0) btns = `<div class="btns"><button class="mini p" data-payacc="${esc(e.acc)}">${e.kind === 'carddue' ? 'Trả thẻ' : 'Trả ứng tiền'}</button></div>`;
+    return `<div class="sch"><div class="dbox"><b>${e.date.getDate()}</b><small>Th${e.date.getMonth() + 1}</small></div>
+      <div class="t"><b>${e.icon} ${esc(e.title)}</b><small>${esc(e.sub)}</small><div class="cd ${e.pending && n < 0 ? 'hot' : cdCls(n)}">${e.pending && n <= 0 ? (n === 0 ? 'Hôm nay trừ tiền' : 'Đã đến ngày ' + dd(e.date) + ', chưa ghi') : cdText(n)}</div>${btns}</div></div>`;
+  }).join('') : '<div class="empty" style="padding:14px 6px">Chưa có lịch. Thêm thẻ tín dụng hoặc khoản thanh toán tự động để app nhắc ngày.</div>';
+  $('autoCount').textContent = autos.length ? autos.length + ' khoản' : '';
+  $('autoList').innerHTML = autos.map(x => `<div class="auto" data-auto="${esc(x.id)}"><div class="kic">${AUTO_ICON[x.type] || '🔁'}</div>
+    <div class="t"><b>${esc(x.name)}</b><small>${esc(accById(x.acc).name)} · ngày ${x.day} hằng tháng${x.amount ? ' · ~' + money(x.amount) : ''}</small></div></div>`).join('');
+}
+
+function itemRow(it, mask) {
+  const amt = v => mask && S.hide ? '•••••• ₫' : money(v);
+  return it.type === 'tr' ? `<div class="item" data-id="${esc(it.id)}">
+    <div class="ic tr">🔁</div>
+    <div class="t"><b>${esc(it.note || 'Chuyển tiền')}</b><small>${esc(fmt(it.date).slice(0, 5))} · ${esc(accById(it.acc).name)} → ${esc(accById(it.to).name)}</small></div>
+    <div class="a tr">${amt(it.amount)}</div></div>` : `<div class="item" data-id="${esc(it.id)}">
+    <div class="ic ${it.type}">${ICON[it.type + it.cat] || (it.type === 'in' ? '💰' : '📌')}</div>
+    <div class="t"><b>${esc(it.note || it.cat)}</b><small>${esc(fmt(it.date).slice(0, 5))} · ${esc(chipLabel(accById(it.acc)))}</small></div>
+    <div class="a ${it.type}">${it.type === 'in' ? '+' : '−'}${amt(it.amount)}</div></div>`;
+}
+function renderRecent() {
+  const list = [...items].sort((a, b) => b.date.localeCompare(a.date) || b.ts - a.ts).slice(0, 6);
+  $('recent').innerHTML = list.length ? list.map(it => itemRow(it, true)).join('') : '<div class="empty" style="padding:16px 6px">Chưa có giao dịch. Bấm “+ Thêm” để ghi khoản đầu tiên.</div>';
+  $('recentNote').textContent = items.length > 6 ? items.length + ' giao dịch' : '';
+}
+
+let chartSel = 5;
+function renderChart() {
+  const now = new Date(), months = [];
+  for (let k = 5; k >= 0; k--) { const d = new Date(now.getFullYear(), now.getMonth() - k, 1); months.push({ key: ymd(d).slice(0, 7), m: d.getMonth() + 1, y: d.getFullYear(), i: 0, o: 0 }); }
+  const idx = Object.fromEntries(months.map((m, i) => [m.key, i]));
+  for (const it of items) { const j = idx[it.date.slice(0, 7)]; if (j != null) { if (it.type === 'in') months[j].i += it.amount; else if (it.type === 'out') months[j].o += it.amount; } }
+  const max = Math.max(1, ...months.map(m => Math.max(m.i, m.o)));
+  $('chart').innerHTML = months.map((m, j) => `<div class="col${j === chartSel ? ' on' : ''}" data-j="${j}">
+    <div class="bars"><i class="bi" style="height:${(m.i / max * 100).toFixed(1)}%"></i><i class="bo" style="height:${(m.o / max * 100).toFixed(1)}%"></i></div>
+    <small>T${m.m}</small></div>`).join('');
+  const s = months[chartSel];
+  $('legend').innerHTML = `<span>Tháng ${s.m}/${s.y}:</span><span><i class="dot" style="background:var(--in)"></i>Thu <b>${money(s.i)}</b></span><span><i class="dot" style="background:var(--out)"></i>Chi <b>${money(s.o)}</b></span>`;
+}
+$('chart').onclick = e => { const c = e.target.closest('.col'); if (c) { chartSel = +c.dataset.j; renderChart(); } };
+
+/* ---------- Bộ lọc & tìm kiếm ---------- */
+$('seg').onclick = e => { const b = e.target.closest('button'); if (b) { filter.type = b.dataset.v; render(); } };
+$('pre').onclick = e => { const b = e.target.closest('button'); if (b) { setPreset(b.dataset.p); render(); } };
+$('from').onchange = () => { filter.from = $('from').value; filter.preset = 'custom'; if (filter.to && filter.from > filter.to) filter.to = filter.from; render(); };
+$('to').onchange = () => { filter.to = $('to').value; filter.preset = 'custom'; if (filter.from && filter.from > filter.to) filter.from = filter.to; render(); };
+$('accF').onchange = () => { filter.acc = $('accF').value; render(); };
+$('q').oninput = () => { query = $('q').value; render(); };
+$('eyeBtn').onclick = () => { S.hide = !S.hide; saveS(); applyLook(); render(); renderStocks(); };
+
+/* ---------- Thêm / sửa ---------- */
+let editing = null, ftype = 'out', fcat = '', facc = 'cash', fto = '';
+function chipLabel(a) {
+  if (isWallet(a.bank) || a.kind !== 'pay') return a.name;
+  const many = accs.filter(x => x.bank === a.bank && x.kind === 'pay').length > 1;
+  return many && a.name !== a.bank ? a.bank + ' · ' + a.name : a.bank;
+}
+const chip = (a, sel) => `<button type="button" class="${a.id === sel ? 'on' : ''}" data-a="${esc(a.id)}"><i style="background:${esc(a.color)}"></i>${esc(chipLabel(a))}</button>`;
+const CHIP_GROUPS = [['💵 Tiền mặt & ví', a => isWallet(a.bank)], ['🏦 Ngân hàng (tài khoản thanh toán)', a => !isWallet(a.bank) && a.kind === 'pay'], ['🏦 Tiết kiệm', a => a.kind === 'save'], ['💎 Thẻ tín dụng', a => a.kind === 'credit'], ['⏳ Ứng tiền trước', a => a.kind === 'adv']];
+function accChips(sel, skip, allow) {
+  const list = accs.filter(a => a.id !== skip && (!allow || allow(a)));
+  const parts = CHIP_GROUPS.map(([g, f]) => { const l = list.filter(f); return l.length ? `<div class="cgl">${g}</div>` + l.map(a => chip(a, sel)).join('') : ''; }).join('');
+  return parts || '<span class="note">Chưa có tài khoản phù hợp.</span>';
+}
+const allowFor = t => t === 'out' ? (a => a.kind !== 'save') : t === 'in' ? (a => a.kind === 'pay') : null;
+function drawCats() {
+  const allow = allowFor(ftype);
+  if (!accs.some(a => a.id === facc && (!allow || allow(a)))) facc = (accs.find(a => !allow || allow(a)) || accs[0]).id;
+  if (ftype === 'tr' && (!fto || fto === facc || !accs.some(a => a.id === fto))) fto = (accs.find(a => a.id !== facc) || {}).id || '';
+  $('accLbl').textContent = ftype === 'in' ? 'Nhận vào (ngân hàng hoặc tiền mặt)' : ftype === 'tr' ? 'Chuyển từ' : 'Trả bằng';
+  $('accPick').innerHTML = accChips(facc, null, allow);
+  $('toPick').innerHTML = fto ? accChips(fto, facc) : '<span class="note">Cần ít nhất 2 tài khoản để chuyển tiền.</span>';
+  $('toRow').hidden = ftype !== 'tr'; $('catRow').hidden = ftype === 'tr';
+  for (const b of $('typ').children) b.classList.toggle('on', b.dataset.t === ftype);
+  $('srcRow').hidden = ftype !== 'in';
+  if (ftype === 'tr') return;
+  const list = CATS[ftype].map(c => c[0]);
+  if (!list.includes(fcat)) fcat = list[0];
+  $('catPick').innerHTML = CATS[ftype].map(([c, e]) => `<button type="button" class="${c === fcat ? 'on' : ''}" data-c="${esc(c)}">${e} ${esc(c)}</button>`).join('');
+}
+let pendingAuto = null;
+function openForm(it, pre) {
+  editing = it || null; pendingAuto = pre && pre.autoId || null;
+  ftype = it ? it.type : (filter.type === 'in' ? 'in' : 'out');
+  fcat = it ? it.cat : '';
+  facc = it ? it.acc : (filter.acc || ls.get(KEY + '.lastAcc', 'cash'));
+  if (!it && !filter.acc && ftype === 'in') facc = ls.get(KEY + '.lastIn', facc);
+  fto = it && it.to ? it.to : '';
+  $('amt').value = it ? it.amount.toLocaleString('vi-VN') : '';
+  $('note').value = it ? it.note : '';
+  $('src').value = it ? (it.src || '') : '';
+  const srcs = [...new Set(items.filter(i => i.src).sort((a, b) => b.ts - a.ts).map(i => i.src))].slice(0, 30);
+  $('srcList').innerHTML = srcs.map(s => `<option value="${esc(s)}">`).join('');
+  $('date').value = it ? it.date : today();
+  if (pre) {
+    ftype = pre.type; facc = pre.acc || facc; fto = pre.to || ''; fcat = pre.cat || '';
+    $('amt').value = pre.amount ? pre.amount.toLocaleString('vi-VN') : ''; $('note').value = pre.note || '';
+    if (pre.date) $('date').value = pre.date;
+  }
+  $('formTitle').textContent = it ? 'Sửa giao dịch' : pre && pre.type === 'tr' ? 'Chuyển tiền' : pendingAuto ? 'Ghi khoản tự động' : 'Thêm giao dịch';
+  $('delBtn').style.visibility = it ? 'visible' : 'hidden';
+  drawCats();
+  $('formMask').classList.add('show');
+  if (!it) setTimeout(() => $('amt').focus(), 150);
+}
+const closeAll = () => document.querySelectorAll('.mask').forEach(m => m.classList.remove('show'));
+const closeTop = id => $(id).classList.remove('show');
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('.mask').classList.remove('show'));
+document.querySelectorAll('.mask').forEach(m => m.onclick = e => { if (e.target === m) m.classList.remove('show'); });
+const numFmt = el => { const n = parseInt(el.value.replace(/\D/g, '') || '0', 10); el.value = n ? n.toLocaleString('vi-VN') : ''; return n; };
+
+$('typ').onclick = e => { const b = e.target.closest('button'); if (b) { ftype = b.dataset.t; if (!editing && ftype === 'in') facc = ls.get(KEY + '.lastIn', facc); if (!editing && ftype === 'out') facc = ls.get(KEY + '.lastAcc', facc); drawCats(); } };
+$('accPick').onclick = e => { const b = e.target.closest('button'); if (b) { facc = b.dataset.a; drawCats(); } };
+$('toPick').onclick = e => { const b = e.target.closest('button'); if (b) { fto = b.dataset.a; drawCats(); } };
+$('catPick').onclick = e => { const b = e.target.closest('button'); if (b) { fcat = b.dataset.c; drawCats(); } };
+$('amt').oninput = () => numFmt($('amt'));
+$('addBtn').onclick = () => openForm();
+$('recent').onclick = e => { const r = e.target.closest('.item'); if (r) openForm(items.find(i => i.id === r.dataset.id)); };
+$('list').onclick = e => { const r = e.target.closest('.item'); if (r) openForm(items.find(i => i.id === r.dataset.id)); };
+
+$('form').onsubmit = e => {
+  e.preventDefault();
+  const amount = parseInt($('amt').value.replace(/\D/g, '') || '0', 10);
+  if (!amount) { $('amt').focus(); toast('Nhập số tiền'); return; }
+  if (ftype === 'tr' && (!fto || fto === facc)) { toast('Chọn tài khoản nhận'); return; }
+  const data = { type: ftype, amount, acc: facc, to: ftype === 'tr' ? fto : '', cat: ftype === 'tr' ? '' : fcat, note: $('note').value.trim(), src: ftype === 'in' ? $('src').value.trim() : '', date: $('date').value || today() };
+  if (ftype === 'out') ls.set(KEY + '.lastAcc', facc);
+  if (ftype === 'in') ls.set(KEY + '.lastIn', facc);
+  const was = editing;
+  if (editing) Object.assign(editing, data);
+  else items.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ts: Date.now(), ...data });
+  if (pendingAuto && !was) { const x = autos.find(a => a.id === pendingAuto); if (x) { x.paid = ymd(T0()).slice(0, 7); saveAuto(); } pendingAuto = null; }
+  save(); closeTop('formMask'); render(); if ($('repMask').classList.contains('show')) render();
+  toast(was ? 'Đã sửa' : (ftype === 'in' ? 'Đã ghi tiền vào ' : ftype === 'tr' ? 'Đã chuyển ' : 'Đã ghi chi ') + money(amount));
+};
+
+let lastDeleted = null;
+$('delBtn').onclick = () => {
+  if (!editing) return;
+  lastDeleted = editing; items = items.filter(i => i !== editing);
+  save(); closeTop('formMask'); render(); toast('Đã xóa giao dịch', true);
+};
+const undoFn = () => { if (lastDeleted) { items.push(lastDeleted); lastDeleted = null; save(); render(); } $('toast').classList.remove('show'); };
+function restoreUndo() { $('undoBtn').textContent = 'Hoàn tác'; $('undoBtn').onclick = undoFn; }
+restoreUndo();
+
+/* ---------- Tài khoản ---------- */
+let accEdit = null, akind = 'pay';
+$('aBank').innerHTML = BANK_GROUPS.map(([g, list]) => `<optgroup label="${esc(g)}">` + list.map(([s, f]) => `<option value="${esc(s)}">${esc(s === f || s === 'Tiền mặt' ? f : s + ' – ' + f)}</option>`).join('') + '</optgroup>').join('');
+const dayOpts = Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">Ngày ${i + 1}</option>`).join('');
+$('aStmt').innerHTML = dayOpts; $('aDue').innerHTML = dayOpts; $('auDay').innerHTML = dayOpts;
+const showFull = () => { $('aFull').textContent = (BANKINFO[$('aBank').value] || {}).full || ''; };
+const defName = () => { const b = $('aBank').value; return akind === 'pay' || isWallet(b) ? b : b + ' – ' + KINDS[akind][0]; };
+function drawAccForm() {
+  const wallet = isWallet($('aBank').value);
+  if (wallet) akind = 'pay';
+  $('kindRow').hidden = wallet;
+  $('aKind').innerHTML = Object.entries(KINDS).map(([k, [n, ic]]) => `<button type="button" class="${k === akind ? 'on' : ''}" data-k="${k}">${ic} ${n}</button>`).join('');
+  const lim = akind === 'credit' || akind === 'adv';
+  $('limRow').hidden = !lim; $('cardDays').hidden = !lim; $('stmtLbl').style.display = akind === 'credit' ? '' : 'none';
+  $('cardDays').style.gridTemplateColumns = '1fr';
+  $('limLbl').textContent = akind === 'adv' ? 'Hạn mức ngân hàng cấp (₫)' : 'Hạn mức thẻ (₫)';
+  $('aLimit').placeholder = akind === 'adv' ? 'Ví dụ: 7.000.000' : 'Ví dụ: 50.000.000';
+  $('dueLbl').textContent = akind === 'adv' ? '📅 Ngày thanh toán ứng tiền (mỗi tháng, khi có dùng)' : '📅 Ngày thanh toán thẻ (hạn chót mỗi tháng)';
+  $('dateRow').hidden = akind !== 'save';
+  $('aDateLbl').textContent = 'Ngày đáo hạn (không bắt buộc)';
+  $('aBalLbl').textContent = akind === 'credit' ? 'Dư nợ thẻ hiện tại (₫)' : akind === 'adv' ? 'Số tiền đã dùng (₫), chưa dùng để trống' : accEdit ? 'Số dư thực tế (₫)' : 'Số dư hiện tại (₫)';
+  $('aName').placeholder = 'Ví dụ: ' + defName();
+  $('aHint').textContent = akind === 'credit' ? 'Dư nợ là số tiền đang nợ trên thẻ (xem trong app ngân hàng). Chi tiêu bằng thẻ làm dư nợ tăng; trả thẻ bằng "Chuyển tiền" từ tài khoản thanh toán sang thẻ.'
+    : akind === 'adv' ? 'Ứng tiền trước là hạn mức ngân hàng cấp sẵn. Chưa dùng thì vẫn còn đủ hạn mức. Khi chi bằng ứng tiền (hoặc chuyển về tài khoản), số còn dùng giảm và app nhắc ngày thanh toán hằng tháng. Trả lại bằng "Chuyển tiền" sang mục này.'
+    : accEdit ? 'Nếu số dư lệch với app ngân hàng, nhập số dư đúng vào đây. App sẽ cân lại, không tạo khoản thu chi mới.'
+    : 'Xem số dư trong app ngân hàng rồi nhập vào đây. Từ giờ app tự cộng trừ theo các khoản thu chi.';
+}
+function openAcc(a, presetBank) {
+  accEdit = a || null;
+  akind = a ? a.kind : 'pay';
+  $('accTitle').textContent = a ? 'Sửa tài khoản' : presetBank ? 'Thêm mục con' : 'Thêm tài khoản';
+  $('aBank').value = a ? (BANKS.includes(a.bank) ? a.bank : 'Khác') : (presetBank || 'Vietcombank');
+  $('aName').value = a ? a.name : '';
+  $('aLast').value = a ? a.last : '';
+  $('aHide').checked = !!(a && a.hidden);
+  $('aLimit').value = a && a.limit ? a.limit.toLocaleString('vi-VN') : '';
+  $('aStmt').value = a && a.stmt ? a.stmt : 20; $('aDue').value = a && a.due ? a.due : 5;
+  $('aDate').value = a && a.dueDate ? a.dueDate : '';
+  const b = a ? accBalance(a.id) : 0, shown = a && isDebt(a) ? -b : b;
+  $('aBal').value = shown > 0 ? shown.toLocaleString('vi-VN') : '';
+  $('aDel').style.visibility = a && accs.length > 1 ? 'visible' : 'hidden'; $('aDel').textContent = 'Xóa'; delArm = 0;
+  showFull(); drawAccForm();
+  $('accMask').classList.add('show');
+}
+$('accAdd').onclick = () => openAcc();
+$('accList').onclick = e => {
+  const eb = e.target.closest('[data-eye]');
+  if (eb) { const a = accById(eb.dataset.eye); a.hidden = !a.hidden; saveAcc(); render(); toast((a.hidden ? 'Đã ẩn số dư ' : 'Đã hiện số dư ') + a.name); return; }
+  const sb = e.target.closest('[data-addsub]'); if (sb) { openAcc(null, sb.dataset.addsub); return; }
+  const r = e.target.closest('.acc'); if (r) { openAcc(accById(r.dataset.a)); return; }
+  const g = e.target.closest('.ghead'); if (g && !isWallet(g.dataset.bank)) openAcc(null, g.dataset.bank);
+};
+$('aKind').onclick = e => { const b = e.target.closest('button'); if (b) { akind = b.dataset.k; drawAccForm(); } };
+$('aBank').onchange = () => { showFull(); drawAccForm(); };
+$('aBal').oninput = () => numFmt($('aBal'));
+$('aLimit').oninput = () => numFmt($('aLimit'));
+$('aLast').oninput = () => { $('aLast').value = $('aLast').value.replace(/\D/g, '').slice(0, 4); };
+$('accForm').onsubmit = e => {
+  e.preventDefault();
+  const bank = $('aBank').value, name = $('aName').value.trim() || defName(), last = $('aLast').value;
+  const v = parseInt($('aBal').value.replace(/\D/g, '') || '0', 10), target = (akind === 'credit' || akind === 'adv') ? -v : v;
+  const lim = akind === 'credit' || akind === 'adv';
+  const extra = { kind: akind, limit: lim ? parseInt($('aLimit').value.replace(/\D/g, '') || '0', 10) : 0,
+    stmt: akind === 'credit' ? +$('aStmt').value : 0, due: lim ? +$('aDue').value : 0,
+    dueDate: akind === 'save' ? $('aDate').value : '' };
+
+  if (accEdit) {
+    const diff = target - accBalance(accEdit.id);
+    Object.assign(accEdit, { bank, name, last, hidden: $('aHide').checked, init: (accEdit.init || 0) + diff }, extra);
+    toast((diff ? 'Đã cân lại ' : 'Đã lưu ') + name + (lim ? ' · thanh toán ngày ' + extra.due + ' hằng tháng' : ''));
+  } else {
+    const same = accs.find(a => a.bank === bank);
+    accs.push({ id: 'a' + Date.now().toString(36), bank, name, last, hidden: $('aHide').checked, init: target, color: same ? same.color : COLORS[accs.length % COLORS.length], ...extra });
+    toast('Đã thêm ' + name + (lim ? ' · thanh toán ngày ' + extra.due + ' hằng tháng' : ''));
+  }
+  saveAcc(); closeTop('accMask'); render();
+};
+let delArm = 0;
+$('aDel').onclick = () => {
+  if (!accEdit || accs.length < 2) return;
+  const tx = items.filter(i => i.acc === accEdit.id || i.to === accEdit.id), au = autos.filter(x => x.acc === accEdit.id);
+  if ((tx.length || au.length) && Date.now() - delArm > 4000) {
+    delArm = Date.now();
+    $('aDel').textContent = 'Bấm lần nữa để xóa';
+    toast('Mục này có ' + tx.length + ' giao dịch' + (au.length ? ' và ' + au.length + ' khoản tự động' : '') + '. Bấm Xóa lần nữa để xóa luôn.');
+    setTimeout(() => { $('aDel').textContent = 'Xóa'; }, 4000);
+    return;
+  }
+  delArm = 0; $('aDel').textContent = 'Xóa';
+  const id = accEdit.id, name = accEdit.name;
+  items = items.filter(i => i.acc !== id && i.to !== id); autos = autos.filter(x => x.acc !== id);
+  accs = accs.filter(a => a.id !== id); if (filter.acc === id) filter.acc = '';
+  save(); saveAcc(); saveAuto(); closeTop('accMask'); render(); toast('Đã xóa ' + name);
+};
+
+
+/* ---------- Chứng khoán ---------- */
+const BROKERS = [['SSI', 'Công ty CP Chứng khoán SSI'], ['VPS', 'Công ty CP Chứng khoán VPS'], ['VNDirect', 'Công ty CP Chứng khoán VNDirect'],
+  ['TCBS', 'Công ty CP Chứng khoán Kỹ Thương (Techcom Securities)'], ['HSC', 'Công ty CP Chứng khoán TP. Hồ Chí Minh'], ['Vietcap', 'Công ty CP Chứng khoán Vietcap'],
+  ['Mirae Asset', 'Công ty Chứng khoán Mirae Asset Việt Nam'], ['KIS', 'Công ty Chứng khoán KIS Việt Nam'], ['MBS', 'Công ty CP Chứng khoán MB'],
+  ['VCBS', 'Công ty Chứng khoán Ngân hàng Vietcombank'], ['BSC', 'Công ty CP Chứng khoán BIDV'], ['ACBS', 'Công ty Chứng khoán ACB'],
+  ['VPBankS', 'Công ty CP Chứng khoán VPBank'], ['KBSV', 'Công ty CP Chứng khoán KB Việt Nam'], ['SHS', 'Công ty CP Chứng khoán Sài Gòn – Hà Nội'],
+  ['FPTS', 'Công ty CP Chứng khoán FPT'], ['VDSC', 'Công ty CP Chứng khoán Rồng Việt'], ['Yuanta', 'Công ty CP Chứng khoán Yuanta Việt Nam'],
+  ['Pinetree', 'Công ty CP Chứng khoán Pinetree'], ['DNSE', 'Công ty CP Chứng khoán DNSE'], ['Shinhan Securities', 'Công ty Chứng khoán Shinhan Việt Nam'], ['Khác', 'Công ty chứng khoán khác']];
+let stks = ls.get(KEY + '.stk', []); if (!Array.isArray(stks)) stks = [];
+const saveStk = () => ls.set(KEY + '.stk', stks);
+const qfmt = n => Math.round(n).toLocaleString('vi-VN');
+const num = el => parseInt(String(el.value).replace(/\D/g, '') || '0', 10);
+function stkTotals(list) {
+  let cost = 0, value = 0, cash = 0, realized = 0, priced = true;
+  for (const s of list) { cash += s.cash || 0; realized += s.realized || 0;
+    for (const x of s.items) { cost += x.qty * x.cost; value += x.qty * (x.price || x.cost); if (!x.price && x.qty) priced = false; } }
+  return { cost, value, cash, realized, pl: value - cost, pct: cost ? (value - cost) / cost * 100 : 0, priced };
+}
+const plText = (pl, pct, hid) => hid ? '•••' : (pl >= 0 ? '+' : '−') + money(Math.abs(pl)) + ' (' + (pl >= 0 ? '+' : '−') + Math.abs(pct).toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + '%)';
+function renderStocks() {
+  const t = stkTotals(stks), H = S.hide;
+  $('stkSum').innerHTML = stks.length ? `<div class="r"><span>Giá trị cổ phiếu</span><b>${hm(t.value)}</b></div>
+    <div class="r"><span>Giá vốn</span><b>${hm(t.cost)}</b></div>
+    <div class="r"><span>Lãi / lỗ tạm tính</span><b class="${t.pl >= 0 ? 'pos' : 'neg'}">${plText(t.pl, t.pct, H)}</b></div>
+    ${t.cash ? `<div class="r"><span>Tiền mặt trong TK CK</span><b>${hm(t.cash)}</b></div>` : ''}
+    ${t.realized ? `<div class="r"><span>Lãi / lỗ đã chốt (đã bán)</span><b class="${t.realized >= 0 ? 'pos' : 'neg'}">${H ? '•••' : (t.realized >= 0 ? '+' : '−') + money(Math.abs(t.realized))}</b></div>` : ''}` : '<div class="r"><span>Chưa có tài khoản chứng khoán</span></div>';
+  $('stkList').innerHTML = stks.map(s => { const st = stkTotals([s]), hid = H || s.hidden, bi = BROKERS.find(b => b[0] === s.broker);
+    return `<div class="grp"><div class="ghead" data-ska="${esc(s.id)}">
+      <div class="badge" style="background:#5b3b8c">${esc((s.broker || 'CK').replace(/[^A-Za-z]/g, '').slice(0, 4).toUpperCase() || 'CK')}</div>
+      <div class="t"><b>${esc(s.name)}</b><small>${esc((bi ? bi[1] : s.broker) + (s.last ? ' · •••• ' + s.last : ''))}</small></div>
+      <button type="button" class="plus" data-addh="${esc(s.id)}">+ Mã CK</button></div>
+      ${s.items.map(x => { const v = x.qty * (x.price || x.cost), pl = x.price ? (x.price - x.cost) * x.qty : 0, pct = x.price && x.cost ? (x.price - x.cost) / x.cost * 100 : 0;
+        return `<div class="hold" data-skh="${esc(s.id)}|${esc(x.id)}"><span class="cd2">${esc(x.code)}</span><span class="v">${hid ? '•••••• ₫' : money(v)}</span>
+          <small>SL ${qfmt(x.qty)} · giá mua ${hid ? '•••' : qfmt(x.cost)}${x.price ? ' · hiện tại ' + (hid ? '•••' : qfmt(x.price)) : ''}</small>
+          <span class="pl ${pl >= 0 ? 'pos' : 'neg'}">${x.price ? plText(pl, pct, hid) : '<span style="color:var(--mute);font-weight:400">chưa nhập giá</span>'}</span></div>`; }).join('') || '<p class="note" style="padding-left:14px">Chưa có mã nào. Bấm "+ Mã CK".</p>'}
+      ${s.cash ? `<p class="note" style="padding-left:14px;margin:0 0 8px">Tiền mặt trong TK: ${hid ? '••••••' : money(s.cash)}</p>` : ''}</div>`; }).join('');
+}
+// tài khoản CK
+let skaEdit = null, skDelArm = 0;
+$('skaBroker').innerHTML = BROKERS.map(([s, f]) => `<option value="${esc(s)}">${esc(s === 'Khác' ? f : s + ' – ' + f)}</option>`).join('');
+function openSka(s) {
+  skaEdit = s || null; skDelArm = 0; $('skaDel').textContent = 'Xóa';
+  $('skaTitle').textContent = s ? 'Sửa tài khoản chứng khoán' : 'Thêm tài khoản chứng khoán';
+  $('skaBroker').value = s ? s.broker : 'SSI'; $('skaName').value = s ? s.name : ''; $('skaLast').value = s ? s.last : '';
+  $('skaCash').value = s && s.cash ? qfmt(s.cash) : ''; $('skaHide').checked = !!(s && s.hidden);
+  $('skaDel').style.visibility = s ? 'visible' : 'hidden'; $('skaMask').classList.add('show');
+}
+$('stkOpen').onclick = () => { renderStocks(); $('stkMask').classList.add('show'); };
+$('stkAdd').onclick = () => openSka();
+$('skaCash').oninput = () => numFmt($('skaCash'));
+$('skaLast').oninput = () => { $('skaLast').value = $('skaLast').value.replace(/\D/g, '').slice(0, 4); };
+$('skaForm').onsubmit = e => {
+  e.preventDefault();
+  const d = { broker: $('skaBroker').value, name: $('skaName').value.trim() || $('skaBroker').value, last: $('skaLast').value, cash: num($('skaCash')), hidden: $('skaHide').checked };
+  if (skaEdit) Object.assign(skaEdit, d); else stks.push({ id: 'k' + Date.now().toString(36), realized: 0, items: [], ...d });
+  saveStk(); closeTop('skaMask'); renderStocks(); render(); toast('Đã lưu ' + d.name);
+};
+$('skaDel').onclick = () => {
+  if (!skaEdit) return;
+  if (skaEdit.items.length && Date.now() - skDelArm > 4000) { skDelArm = Date.now(); $('skaDel').textContent = 'Bấm lần nữa để xóa'; toast('Tài khoản có ' + skaEdit.items.length + ' mã. Bấm Xóa lần nữa để xóa luôn.'); setTimeout(() => { $('skaDel').textContent = 'Xóa'; }, 4000); return; }
+  stks = stks.filter(s => s !== skaEdit); saveStk(); closeTop('skaMask'); renderStocks(); render(); toast('Đã xóa tài khoản chứng khoán');
+};
+// mã chứng khoán
+let skhAcc = null, skhEdit = null, skhSide = 'buy';
+function skhCalc() {
+  const q = num($('skhQty')), c = num($('skhCost')), p = num($('skhPrice'));
+  $('skhCalc').textContent = q && c ? 'Giá vốn: ' + money(q * c) + (p ? ' · Giá trị: ' + money(q * p) + ' · Lãi/lỗ: ' + plText((p - c) * q, (p - c) / c * 100, false) : '') : '';
+}
+function openSkh(acc, x) {
+  skhAcc = acc; skhEdit = x || null; skhSide = 'buy';
+  $('skhTitle').textContent = x ? 'Mã ' + x.code + ' · ' + acc.name : 'Thêm mã · ' + acc.name;
+  $('skhCode').value = x ? x.code : ''; $('skhQty').value = x ? qfmt(x.qty) : ''; $('skhCost').value = x ? qfmt(x.cost) : '';
+  $('skhPrice').value = x && x.price ? qfmt(x.price) : ''; $('skhNote').value = x ? x.note || '' : '';
+  $('skhTrade').hidden = !x; $('skhTQty').value = ''; $('skhTPrice').value = '';
+  for (const b of $('skhSide').children) b.classList.toggle('on', b.dataset.s === 'buy');
+  $('skhDel').style.visibility = x ? 'visible' : 'hidden'; skhCalc(); $('skhMask').classList.add('show');
+}
+$('stkList').onclick = e => {
+  const ah = e.target.closest('[data-addh]'); if (ah) { openSkh(stks.find(s => s.id === ah.dataset.addh)); return; }
+  const hd = e.target.closest('[data-skh]'); if (hd) { const [sid, xid] = hd.dataset.skh.split('|'); const s = stks.find(k => k.id === sid); openSkh(s, s.items.find(x => x.id === xid)); return; }
+  const g = e.target.closest('[data-ska]'); if (g) openSka(stks.find(s => s.id === g.dataset.ska));
+};
+for (const id of ['skhQty', 'skhCost', 'skhPrice', 'skhTQty', 'skhTPrice']) $(id).oninput = () => { numFmt($(id)); skhCalc(); };
+$('skhCode').oninput = () => { $('skhCode').value = $('skhCode').value.toUpperCase().replace(/[^A-Z0-9.]/g, ''); };
+$('skhSide').onclick = e => { const b = e.target.closest('button'); if (b) { skhSide = b.dataset.s; for (const x of $('skhSide').children) x.classList.toggle('on', x === b); } };
+$('skhApply').onclick = () => {
+  if (!skhEdit) return;
+  const q = num($('skhTQty')), pr = num($('skhTPrice'));
+  if (!q || !pr) { toast('Nhập số lượng và giá'); return; }
+  if (skhSide === 'buy') { const nq = skhEdit.qty + q; skhEdit.cost = Math.round((skhEdit.qty * skhEdit.cost + q * pr) / nq); skhEdit.qty = nq; toast('Đã mua thêm ' + qfmt(q) + ' ' + skhEdit.code + ' · giá vốn mới ' + qfmt(skhEdit.cost)); }
+  else { if (q > skhEdit.qty) { toast('Số lượng bán lớn hơn số đang giữ'); return; }
+    const r = (pr - skhEdit.cost) * q; skhAcc.realized = (skhAcc.realized || 0) + r; skhEdit.qty -= q;
+    toast('Đã bán ' + qfmt(q) + ' ' + skhEdit.code + ' · ' + (r >= 0 ? 'lãi ' : 'lỗ ') + money(Math.abs(r)));
+    if (!skhEdit.qty) { skhAcc.items = skhAcc.items.filter(x => x !== skhEdit); saveStk(); closeTop('skhMask'); renderStocks(); render(); return; } }
+  saveStk(); openSkh(skhAcc, skhEdit); renderStocks(); render();
+};
+$('skhForm').onsubmit = e => {
+  e.preventDefault();
+  const code = $('skhCode').value.trim().toUpperCase(), qty = num($('skhQty')), cost = num($('skhCost'));
+  if (!code) { toast('Nhập mã chứng khoán'); $('skhCode').focus(); return; }
+  if (!qty || !cost) { toast('Nhập số lượng và giá mua'); return; }
+  const d = { code, qty, cost, price: num($('skhPrice')), note: $('skhNote').value.trim() };
+  if (skhEdit) Object.assign(skhEdit, d);
+  else { const same = skhAcc.items.find(x => x.code === code);
+    if (same) { const nq = same.qty + qty; same.cost = Math.round((same.qty * same.cost + qty * cost) / nq); same.qty = nq; if (d.price) same.price = d.price; }
+    else skhAcc.items.push({ id: 'h' + Date.now().toString(36), ...d }); }
+  saveStk(); closeTop('skhMask'); renderStocks(); render(); toast('Đã lưu ' + code);
+};
+$('skhDel').onclick = () => { if (!skhEdit) return; skhAcc.items = skhAcc.items.filter(x => x !== skhEdit); saveStk(); closeTop('skhMask'); renderStocks(); render(); toast('Đã xóa mã ' + skhEdit.code); };
+
+/* ---------- Thanh toán tự động ---------- */
+let autoEdit = null, autype = 'Điện', auacc = '';
+function drawAutoForm() {
+  $('auType').innerHTML = AUTO_TYPES.map(([n, ic]) => `<button type="button" class="${n === autype ? 'on' : ''}" data-t="${esc(n)}">${ic} ${esc(n)}</button>`).join('');
+  if (!accs.some(a => a.id === auacc)) auacc = (accs.find(a => !isWallet(a.bank)) || accs[0]).id;
+  $('auAcc').innerHTML = accChips(auacc);
+}
+function openAuto(x) {
+  autoEdit = x || null; autype = x ? x.type : 'Điện'; auacc = x ? x.acc : '';
+  $('auTitle').textContent = x ? 'Sửa thanh toán tự động' : 'Thêm thanh toán tự động';
+  $('auName').value = x ? x.name : ''; $('auName').placeholder = 'Ví dụ: ' + autype;
+  $('auDay').value = x ? x.day : 10;
+  $('auAmt').value = x && x.amount ? x.amount.toLocaleString('vi-VN') : '';
+  $('auDel').style.visibility = x ? 'visible' : 'hidden';
+  drawAutoForm(); $('autoMask').classList.add('show');
+}
+$('autoAdd').onclick = () => openAuto();
+$('autoList').onclick = e => { const r = e.target.closest('.auto'); if (r) openAuto(autos.find(x => x.id === r.dataset.auto)); };
+$('auType').onclick = e => { const b = e.target.closest('button'); if (b) { autype = b.dataset.t; $('auName').placeholder = 'Ví dụ: ' + autype; drawAutoForm(); } };
+$('auAcc').onclick = e => { const b = e.target.closest('button'); if (b) { auacc = b.dataset.a; drawAutoForm(); } };
+$('auAmt').oninput = () => numFmt($('auAmt'));
+$('autoForm').onsubmit = e => {
+  e.preventDefault();
+  const data = { type: autype, name: $('auName').value.trim() || autype, acc: auacc, day: +$('auDay').value, amount: parseInt($('auAmt').value.replace(/\D/g, '') || '0', 10) };
+  if (autoEdit) Object.assign(autoEdit, data);
+  else { const t = T0(); autos.push({ id: 'p' + Date.now().toString(36), paid: data.day < t.getDate() ? ymd(t).slice(0, 7) : '', ...data }); }   // ngày đã qua trong tháng: coi như tháng này đã trừ
+  saveAuto(); closeTop('autoMask'); render(); toast('Đã lưu ' + data.name);
+};
+$('auDel').onclick = () => { if (!autoEdit) return; autos = autos.filter(x => x !== autoEdit); saveAuto(); closeTop('autoMask'); render(); toast('Đã xóa khoản tự động'); };
+$('sched').onclick = e => {
+  const pay = e.target.closest('[data-autopay]'), skip = e.target.closest('[data-autoskip]'), pa = e.target.closest('[data-payacc]');
+  if (pay) { const x = autos.find(a => a.id === pay.dataset.autopay); const n = autoNext(x);
+    openForm(null, { type: 'out', acc: x.acc, cat: 'Hóa đơn', note: x.name, amount: x.amount, date: ymd(n.date), autoId: x.id }); }
+  if (skip) { const x = autos.find(a => a.id === skip.dataset.autoskip); x.paid = ymd(T0()).slice(0, 7); saveAuto(); render(); toast('Đã bỏ qua ' + x.name + ' tháng này'); }
+  if (pa) { const a = accById(pa.dataset.payacc), from = accs.find(x => x.kind === 'pay' && x.id !== a.id && !isWallet(x.bank)) || accs.find(x => x.id !== a.id);
+    openForm(null, { type: 'tr', acc: from ? from.id : '', to: a.id, amount: Math.max(0, -accBalance(a.id)), note: (a.kind === 'credit' ? 'Trả thẻ ' : 'Trả ứng tiền ') + a.name }); }
+};
+
+let tt;
+function toast(msg, undo) {
+  if (undo !== true || !msg.startsWith('Đã lưu sao kê')) restoreUndo();
+  $('toastMsg').textContent = msg; $('undoBtn').style.display = undo ? '' : 'none';
+  $('toast').classList.add('show'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('show'), undo ? 5000 : 2200);
+}
+
+/* ---------- Cài đặt ---------- */
+function drawSettings() {
+  $('sOwner').value = S.owner;
+  $('secShot').checked = S.noShot !== false;
+  $('autoHide').checked = S.autoHide !== false;
+  $('hideAcc').checked = !S.hideAcc; $('sndOn').checked = S.sound !== false;
+  for (const b of $('modeSeg').children) b.classList.toggle('on', b.dataset.m === S.mode);
+  $('sw').innerHTML = THEMES.map(([k, n]) => `<div><button class="${k === S.theme ? 'on' : ''}" data-th="${k}" style="background:${TBG[k]}" aria-label="${n}"></button><span>${n}</span></div>`).join('');
+  $('bgDim').value = S.dim;
+  $('bgPrev').style.backgroundImage = bgImg ? `url("${bgImg}")` : '';
+  $('bgPrev').textContent = bgImg ? '' : 'Chưa chọn hình nền';
+  $('sBudget').value = S.budget ? S.budget.toLocaleString('vi-VN') : '';
+  $('pinState').textContent = 'App luôn hỏi mật khẩu khi mở, và khi quay lại sau hơn 30 giây.' + (BIO ? (S.bio ? ' Đang bật mở bằng vân tay.' : ' Có thể bật mở bằng vân tay.') : '');
+  $('bioToggle').hidden = !BIO; $('secRow').style.gridTemplateColumns = BIO ? '' : '1fr';
+  $('bioToggle').textContent = S.bio ? 'Tắt vân tay' : 'Bật vân tay';
+}
+$('setBtn').onclick = () => { drawSettings(); $('setMask').classList.add('show'); };
+function buildReport() {   // gom các phần ít dùng vào bảng Báo cáo
+  const box = $('repBox');
+  for (const id of ['statCard', 'filterCard', 'budgetCard', 'chartCard', 'listCard']) box.appendChild($(id));
+}
+$('repOpen').onclick = () => { closeAll(); $('repMask').classList.add('show'); $('repBox').scrollTop = 0; };
+function placeAccCard() {   // chuyển thẻ Tài khoản giữa màn hình chính và bảng Quản lý
+  const card = $('accCard');
+  if (S.hideAcc && card.parentElement !== $('accMgrBox')) { $('accMgrBox').appendChild(card); card.style.margin = '0'; card.style.border = '0'; card.style.padding = '0'; card.style.boxShadow = 'none'; card.style.background = 'none'; card.querySelector('h2').hidden = true; }
+  if (!S.hideAcc && card.parentElement === $('accMgrBox')) { $('accAnchor').after(card); card.removeAttribute('style'); card.querySelector('h2').hidden = false; }
+}
+$('hideAcc').onchange = () => { S.hideAcc = !$('hideAcc').checked; saveS(); placeAccCard(); toast(S.hideAcc ? 'Danh sách tài khoản nằm trong Cài đặt' : 'Đã hiện danh sách tài khoản ở màn hình chính'); };
+$('vipCard').onclick = e => { if (e.target.closest('button')) return; $('accMgr').click(); };
+$('accMgr').onclick = () => { if (!S.hideAcc) { closeAll(); $('accCard').scrollIntoView({ behavior: 'smooth' }); return; } closeAll(); $('accMgrMask').classList.add('show'); };
+$('sndOn').onchange = () => { S.sound = $('sndOn').checked; saveS(); if (S.sound) chime3D(); };
+$('autoHide').onchange = () => { S.autoHide = $('autoHide').checked; saveS(); };
+$('secShot').onchange = () => { S.noShot = $('secShot').checked; saveS(); applyLook(); toast(S.noShot ? 'Đã chặn chụp màn hình' : 'Đã cho phép chụp màn hình'); };
+$('modeSeg').onclick = e => { const b = e.target.closest('button'); if (b) { S.mode = b.dataset.m; saveS(); applyLook(); drawSettings(); } };
+$('sOwner').oninput = () => { S.owner = $('sOwner').value.trim(); saveS(); applyLook(); };
+$('sw').onclick = e => { const b = e.target.closest('button'); if (b) { S.theme = b.dataset.th; saveS(); applyLook(); drawSettings(); } };
+$('bgDim').oninput = () => { S.dim = +$('bgDim').value; saveS(); applyLook(); };
+$('sBudget').oninput = () => { S.budget = numFmt($('sBudget')); saveS(); render(); };
+$('bgPick').onclick = () => $('bgFile').click();
+$('bgClear').onclick = () => { bgImg = ''; try { localStorage.removeItem(KEY + '.bg'); } catch (e) {} applyLook(); drawSettings(); };
+$('bgFile').onchange = () => {
+  const f = $('bgFile').files[0]; if (!f) return;
+  const url = URL.createObjectURL(f), img = new Image();
+  img.onload = () => {
+    const k = Math.min(1, 1280 / Math.max(img.width, img.height));
+    const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    let data = c.toDataURL('image/jpeg', .82);
+    if (!ls.set(KEY + '.bg', data)) { data = c.toDataURL('image/jpeg', .6); if (!ls.set(KEY + '.bg', data)) { toast('Ảnh quá lớn, hãy chọn ảnh khác'); return; } }
+    bgImg = data; applyLook(); drawSettings(); toast('Đã đổi hình nền');
+  };
+  img.onerror = () => toast('Không đọc được ảnh này');
+  img.src = url; $('bgFile').value = '';
+};
+
+
+/* ---------- Hiệu ứng mở két 3D + âm thanh không gian ---------- */
+function buzz(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+function audioCtx() { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; if (!audioCtx.c) audioCtx.c = new AC(); return audioCtx.c; }
+function audioWarm() { try { const c = audioCtx(); if (c && c.state === 'suspended') c.resume(); } catch (e) {} }
+function chime3D() {
+  if (S.sound === false) return;
+  try {
+    const ctx = audioCtx(); if (!ctx) return; if (ctx.state === 'suspended') ctx.resume();
+    const t = ctx.currentTime + 0.02;
+    const pan = ctx.createPanner(); pan.panningModel = 'HRTF'; pan.distanceModel = 'inverse'; pan.refDistance = 1;
+    if (pan.positionX) {   // âm thanh bay vòng từ sau-trái ra trước-phải quanh tai
+      pan.positionX.setValueAtTime(-3, t); pan.positionX.linearRampToValueAtTime(0, t + .5); pan.positionX.linearRampToValueAtTime(3, t + 1.3);
+      pan.positionZ.setValueAtTime(-2, t); pan.positionZ.linearRampToValueAtTime(1.2, t + .6); pan.positionZ.linearRampToValueAtTime(-1, t + 1.3);
+      pan.positionY.setValueAtTime(.6, t);
+    } else pan.setPosition(1, 0.5, -1);
+    const master = ctx.createGain(); master.gain.value = .55; pan.connect(master); master.connect(ctx.destination);
+    const dly = ctx.createDelay(); dly.delayTime.value = .14; const fb = ctx.createGain(); fb.gain.value = .3; dly.connect(fb); fb.connect(dly); dly.connect(master);
+    // tiếng "cạch" mở khóa két
+    const k = ctx.createOscillator(), kg = ctx.createGain(); k.type = 'sine'; k.frequency.setValueAtTime(170, t); k.frequency.exponentialRampToValueAtTime(55, t + .2);
+    kg.gain.setValueAtTime(.6, t); kg.gain.exponentialRampToValueAtTime(.001, t + .26); k.connect(kg); kg.connect(master); k.start(t); k.stop(t + .3);
+    // hợp âm chuông vàng lấp lánh
+    [[523.25, .10], [659.25, .17], [783.99, .24], [1046.5, .32], [1318.5, .42]].forEach(([f, d]) => {
+      const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), g2 = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = f; o2.type = 'triangle'; o2.frequency.value = f * 2.01; g2.gain.value = .12;
+      g.gain.setValueAtTime(0, t + d); g.gain.linearRampToValueAtTime(.32, t + d + .015); g.gain.exponentialRampToValueAtTime(.0008, t + d + 1.25);
+      o.connect(g); o2.connect(g2); g2.connect(g); g.connect(pan); g.connect(dly);
+      o.start(t + d); o2.start(t + d); o.stop(t + d + 1.3); o2.stop(t + d + 1.3);
+    });
+  } catch (e) {}
+}
+function unlockFx() {
+  const lk = $('lock');
+  $('dots').classList.add('ok'); buzz([12, 40, 22]); chime3D();
+  setTimeout(() => {
+    lk.classList.add('opening'); document.body.classList.add('entering');
+    setTimeout(() => { lk.classList.remove('show', 'opening'); $('dots').classList.remove('ok'); }, 760);
+    setTimeout(() => document.body.classList.remove('entering'), 1000);
+  }, 180);
+}
+
+/* ---------- Mật khẩu đăng nhập ---------- */
+const oldHash = s => { let h = 5381; for (const ch of 'vr:' + s) h = (h * 33 + ch.charCodeAt(0)) >>> 0; return h.toString(36); };
+const strongHash = (pin, salt) => { try { if (window.Android && Android.hashPin) { const r = Android.hashPin(pin, salt); if (r) return 'k1$' + r; } } catch (e) {} return ''; };
+const fastHash = (pin, salt) => { try { if (window.Android && Android.hashPinN) { const r = Android.hashPinN(pin, salt, 12000); if (r) return 'k2$' + r; } } catch (e) {} return ''; };
+function makePin(pin) { const salt = Array.from({ length: 16 }, () => Math.floor(Math.random() * 36).toString(36)).join(''); const k = fastHash(pin, salt); S.pinSalt = k ? salt : ''; return k || oldHash(pin); }
+function checkPin(pin) {
+  if (S.pin.startsWith('k2$')) return fastHash(pin, S.pinSalt || '') === S.pin;
+  if (S.pin.startsWith('k1$')) { if (strongHash(pin, S.pinSalt || '') !== S.pin) return false; const k = makePin(pin); if (k.startsWith('k2$')) { S.pin = k; saveS(); } return true; }
+  if (oldHash(pin) !== S.pin) return false;
+  const k = makePin(pin); if (k.startsWith('k2$')) { S.pin = k; saveS(); }   // nâng cấp mật khẩu cũ
+  return true;
+}
+const NEWLEN = 6;                                  // mật khẩu mới: 6 số
+let pinMode = 'unlock', pinBuf = '', pinFirst = '', pinLen = 6;
+let fails = Object.assign({ n: 0, until: 0, lv: 0 }, ls.get(KEY + '.fail', {})), lockTimer = null;
+const WAITS = [30, 60, 300, 900, 3600];
+const MSG = { unlock: 'Nhập mật khẩu để mở ví', verify: 'Nhập mật khẩu hiện tại', set1: 'Tạo mật khẩu 6 số để bảo vệ ví', set2: 'Nhập lại mật khẩu để xác nhận' };
+function showLock(mode) {
+  pinMode = mode; pinBuf = ''; pinFirst = '';
+  pinLen = (mode === 'unlock' || mode === 'verify') ? (S.pinLen || 4) : NEWLEN;
+  $('dots').innerHTML = '<i></i>'.repeat(pinLen);
+  $('lockMsg').textContent = MSG[mode];
+  $('padCancel').style.visibility = mode === 'verify' || (mode !== 'unlock' && S.pin) ? 'visible' : 'hidden';
+  $('forgot').hidden = !(mode === 'unlock' || mode === 'verify'); $('forgotMsg').hidden = true;
+  const useBio = mode === 'unlock' && S.bio && BIO;
+  $('bioBtn').hidden = !useBio;
+  drawDots(); $('lock').classList.add('show'); checkWait();
+  if (useBio) setTimeout(askBio, 500);
+}
+const BIO = (() => { try { return !!(window.Android && Android.bioAvailable && Android.bioAvailable()); } catch (e) { return false; } })();
+let bioPurpose = 'unlock';
+function askBio() { if (!BIO) return; bioPurpose = 'unlock'; try { Android.bioAuth(); } catch (e) {} }
+window.onBioResult = ok => {
+  if (bioPurpose === 'enable') {
+    bioPurpose = 'unlock';
+    if (ok) { S.bio = true; saveS(); toast('Đã bật mở bằng vân tay'); } else toast('Chưa bật vân tay');
+    drawSettings(); return;
+  }
+  if (ok && pinMode === 'unlock' && $('lock').classList.contains('show')) { passOK(); clearInterval(lockTimer); pinBuf = ''; unlockFx(); }
+};
+$('bioBtn').onclick = askBio;
+$('bioToggle').onclick = () => {
+  if (S.bio) { S.bio = false; saveS(); drawSettings(); toast('Đã tắt mở bằng vân tay'); return; }
+  bioPurpose = 'enable'; try { Android.bioAuth(); } catch (e) { toast('Máy không hỗ trợ vân tay'); }
+};
+function drawDots() { [...$('dots').children].forEach((d, i) => d.classList.toggle('f', i < pinBuf.length)); }
+function pinErr(msg) { $('lockMsg').textContent = msg; const d = $('dots'); d.classList.remove('err'); void d.offsetWidth; d.classList.add('err'); pinBuf = ''; drawDots(); }
+function checkWait() {
+  clearInterval(lockTimer);
+  const tick = () => { const s = Math.ceil((fails.until - Date.now()) / 1000);
+    if (s > 0) $('lockMsg').textContent = 'Sai quá nhiều lần. Thử lại sau ' + (s >= 60 ? Math.ceil(s / 60) + ' phút' : s + ' giây');
+    else { clearInterval(lockTimer); if (fails.until) { fails.until = 0; ls.set(KEY + '.fail', fails); $('lockMsg').textContent = MSG[pinMode]; } } };
+  if (fails.until > Date.now()) { tick(); lockTimer = setInterval(tick, 1000); }
+}
+function wrong() {
+  buzz([40, 60, 40]);
+  fails.n++;
+  if (fails.n >= 5) { fails.n = 0; fails.until = Date.now() + WAITS[Math.min(fails.lv, WAITS.length - 1)] * 1000; fails.lv++; ls.set(KEY + '.fail', fails); pinErr(''); checkWait(); }
+  else { ls.set(KEY + '.fail', fails); pinErr('Sai mật khẩu, còn ' + (5 - fails.n) + ' lần thử'); }
+}
+function passOK() { fails = { n: 0, until: 0, lv: 0 }; ls.set(KEY + '.fail', fails); }
+$('pad').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const k = b.dataset.k;
+  if (k === 'cancel') { $('lock').classList.remove('show'); return; }
+  if (fails.until > Date.now()) return;
+  if (k === 'del') { pinBuf = pinBuf.slice(0, -1); drawDots(); return; }
+  if (pinBuf.length >= pinLen) return;
+  pinBuf += b.textContent; drawDots(); buzz(8); audioWarm();
+  if (pinBuf.length < pinLen) return;
+  requestAnimationFrame(() => setTimeout(() => {
+    if (pinMode === 'unlock') {
+      if (checkPin(pinBuf)) { passOK(); pinBuf = ''; unlockFx(); } else wrong();
+    } else if (pinMode === 'verify') {
+      if (checkPin(pinBuf)) { passOK(); showLock('set1'); } else wrong();
+    } else if (pinMode === 'set1') {
+      if (/^(\d)\1+$/.test(pinBuf) || '0123456789'.includes(pinBuf) || '9876543210'.includes(pinBuf)) { pinErr('Mật khẩu quá dễ đoán, chọn số khác'); return; }
+      pinFirst = pinBuf; pinBuf = ''; pinMode = 'set2'; $('lockMsg').textContent = MSG.set2; drawDots();
+    } else if (pinMode === 'set2') {
+      if (pinBuf === pinFirst) { const first = !S.pin; S.pin = makePin(pinBuf); S.pinLen = NEWLEN; saveS(); $('lock').classList.remove('show'); drawSettings(); toast(first ? 'Đã tạo mật khẩu. Hãy ghi nhớ!' : 'Đã đổi mật khẩu'); }
+      else { pinMode = 'set1'; pinErr('Hai lần không khớp, tạo lại'); }
+    }
+  }, 0));
+};
+$('forgot').onclick = () => { $('forgotMsg').hidden = false; };
+$('pinSet').onclick = () => showLock('verify');
+let pausedAt = 0;
+window.onAppPause = () => { pausedAt = Date.now(); };
+window.onAppResume = () => { if (S.pin && pausedAt && Date.now() - pausedAt > 30000 && !$('lock').classList.contains('show')) { if (S.autoHide !== false) { S.hide = true; saveS(); applyLook(); render(); } closeAll(); showLock('unlock'); } pausedAt = 0; };
+document.addEventListener('visibilitychange', () => document.hidden ? window.onAppPause() : window.onAppResume());
+
+
+/* ---------- Xuất sao kê Excel (.xlsx tự tạo, không cần mạng) ---------- */
+const XE = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = t[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }; })();
+function zipStore(files) {   // files: [[name, string]]
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  const u16 = n => [n & 255, (n >>> 8) & 255], u32 = n => [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255];
+  for (const [name, text] of files) {
+    const nb = enc.encode(name), data = enc.encode(text), crc = CRC(data);
+    const head = [...u32(0x04034b50), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(nb.length), ...u16(0)];
+    parts.push(new Uint8Array(head), nb, data);
+    cen.push([...u32(0x02014b50), ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(data.length), ...u32(data.length), ...u16(nb.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)], nb);
+    off += head.length + nb.length + data.length;
+  }
+  let cenLen = 0; const cparts = [];
+  for (let i = 0; i < cen.length; i += 2) { const a = new Uint8Array(cen[i]); cparts.push(a, cen[i + 1]); cenLen += a.length + cen[i + 1].length; }
+  const end = new Uint8Array([...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(files.length), ...u16(files.length), ...u32(cenLen), ...u32(off), ...u16(0)]);
+  const all = [...parts, ...cparts, end], len = all.reduce((s, a) => s + a.length, 0), out = new Uint8Array(len); let p = 0;
+  for (const a of all) { out.set(a, p); p += a.length; }
+  return out;
+}
+function sheetXml(rows, widths, merges) {   // rows: [[cell]], cell: {v, s, n}
+  const col = i => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+  const body = rows.map((r, ri) => `<row r="${ri + 1}">` + r.map((c, ci) => { if (c == null || c === '') return ''; const ref = col(ci) + (ri + 1), st = c.s ? ` s="${c.s}"` : '';
+    return typeof c.v === 'number' ? `<c r="${ref}"${st}><v>${c.v}</v></c>` : `<c r="${ref}"${st} t="inlineStr"><is><t xml:space="preserve">${XE(c.v)}</t></is></c>`; }).join('') + '</row>').join('');
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"/></sheetViews>' +
+    '<cols>' + widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('') + '</cols><sheetData>' + body + '</sheetData>' +
+    (merges && merges.length ? `<mergeCells count="${merges.length}">` + merges.map(m => `<mergeCell ref="${m}"/>`).join('') + '</mergeCells>' : '') + '</worksheet>';
+}
+function buildXlsx(sheets) {   // sheets: [[name, xml]]
+  const ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+    sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('') + '</Types>';
+  const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+  const wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' +
+    sheets.map((s, i) => `<sheet name="${XE(s[0])}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('') + '</sheets></workbook>';
+  const wbr = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('') +
+    `<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+  // styles: 0 thường, 1 đậm, 2 số, 3 tiêu đề cột, 4 số đậm, 5 tiêu đề lớn, 6 chữ xám, 7 số xanh (thu), 8 số đỏ (chi)
+  const st = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0"/></numFmts>' +
+    '<fonts count="6"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font><font><b/><sz val="15"/><color rgb="FF8A6726"/><name val="Arial"/></font><font><sz val="10"/><color rgb="FF7A7163"/><name val="Arial"/></font><font><sz val="11"/><color rgb="FF0E8A5C"/><name val="Arial"/></font><font><sz val="11"/><color rgb="FFC2343F"/><name val="Arial"/></font></fonts>' +
+    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF1E6CC"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+    '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FFD9CBA8"/></bottom><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="9">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+    '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>' +
+    '<xf numFmtId="164" fontId="1" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/><xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+    '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="164" fontId="4" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/><xf numFmtId="164" fontId="5" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/>' +
+    '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  return zipStore([['[Content_Types].xml', ct], ['_rels/.rels', rels], ['xl/workbook.xml', wb], ['xl/_rels/workbook.xml.rels', wbr], ['xl/styles.xml', st],
+    ...sheets.map((s, i) => [`xl/worksheets/sheet${i + 1}.xml`, s[1]])]);
+}
+const B64 = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); };
+
+let exType = 'all';
+function exSel() {   // trả về { ids:Set, label }
+  const v = $('exAcc').value;
+  if (v.startsWith('bank:')) { const b = v.slice(5); return { ids: new Set(accs.filter(a => a.bank === b).map(a => a.id)), label: b + ' (tất cả mục)', bank: b }; }
+  if (v.startsWith('acc:')) { const a = accById(v.slice(4)); return { ids: new Set([a.id]), label: a.name + (a.last ? ' •••• ' + a.last : ''), one: a }; }
+  return { ids: new Set(accs.map(a => a.id)), label: 'Tất cả tài khoản', all: true };
+}
+function exRows() {
+  const sel = exSel(), from = $('exFrom').value, to = $('exTo').value, r = [];
+  for (const it of items) {
+    if ((from && it.date < from) || (to && it.date > to)) continue;
+    const a = sel.ids.has(it.acc), b = it.to && sel.ids.has(it.to);
+    let vin = 0, vout = 0, kind = '';
+    if (it.type === 'in' && a) { vin = it.amount; kind = 'Thu'; }
+    else if (it.type === 'out' && a) { vout = it.amount; kind = 'Chi'; }
+    else if (it.type === 'tr') {
+      if (a && b) kind = 'Chuyển nội bộ';
+      else if (a) { vout = it.amount; kind = 'Chuyển đi'; }
+      else if (b) { vin = it.amount; kind = 'Chuyển đến'; }
+      else continue;
+    } else continue;
+    if (exType === 'in' && !vin) continue;
+    if (exType === 'out' && !vout) continue;
+    r.push({ it, vin, vout, kind });
+  }
+  r.sort((x, y) => x.it.date.localeCompare(y.it.date) || x.it.ts - y.it.ts);
+  return { sel, rows: r, from, to };
+}
+function exOpening(ids, from) {
+  let b = 0; for (const id of ids) b += accById(id).init || 0;
+  if (!from) return b;
+  for (const it of items) { if (it.date >= from) continue;
+    if (it.type === 'in' && ids.has(it.acc)) b += it.amount; else if (it.type === 'out' && ids.has(it.acc)) b -= it.amount;
+    else if (it.type === 'tr') { if (ids.has(it.acc)) b -= it.amount; if (ids.has(it.to)) b += it.amount; } }
+  return b;
+}
+function exInfo() { const { rows } = exRows(); $('exInfo').textContent = rows.length ? rows.length + ' giao dịch sẽ được xuất.' : 'Không có giao dịch nào trong lựa chọn này.'; }
+function openExport() {
+  const groups = new Map(); for (const a of accs) { if (!groups.has(a.bank)) groups.set(a.bank, []); groups.get(a.bank).push(a); }
+  $('exAcc').innerHTML = '<option value="all">Tất cả tài khoản</option>' + [...groups].map(([b, l]) => `<optgroup label="${esc(b)}">` +
+    (l.length > 1 ? `<option value="bank:${esc(b)}">${esc(b)}: tất cả mục</option>` : '') + l.map(a => `<option value="acc:${esc(a.id)}">${esc(a.name)}${a.kind !== 'pay' ? ' (' + KINDS[a.kind][0] + ')' : ''}</option>`).join('') + '</optgroup>').join('');
+  $('exAcc').value = filter.acc ? 'acc:' + filter.acc : 'all';
+  exType = filter.type === 'in' || filter.type === 'out' ? filter.type : 'all';
+  for (const b of $('exType').children) b.classList.toggle('on', b.dataset.v === exType);
+  $('exFrom').value = filter.from; $('exTo').value = filter.to;
+  exInfo(); $('expMask').classList.add('show');
+}
+$('expOpen').onclick = openExport;
+$('exAcc').onchange = exInfo; $('exFrom').onchange = exInfo; $('exTo').onchange = exInfo;
+$('exType').onclick = e => { const b = e.target.closest('button'); if (b) { exType = b.dataset.v; for (const x of $('exType').children) x.classList.toggle('on', x === b); exInfo(); } };
+$('exPre').onclick = e => { const b = e.target.closest('button'); if (!b) return; const n = new Date(), y = n.getFullYear(), m = n.getMonth(), p = b.dataset.p;
+  const set = (f, t) => { $('exFrom').value = f; $('exTo').value = t; };
+  if (p === 'month') set(ymd(new Date(y, m, 1)), ymd(new Date(y, m + 1, 0)));
+  else if (p === 'last') set(ymd(new Date(y, m - 1, 1)), ymd(new Date(y, m, 0)));
+  else if (p === '3m') set(ymd(new Date(y, m - 2, 1)), ymd(new Date(y, m + 1, 0)));
+  else if (p === 'year') set(y + '-01-01', y + '-12-31'); else set('', '');
+  exInfo(); };
+$('expForm').onsubmit = e => {
+  e.preventDefault();
+  const { sel, rows, from, to } = exRows();
+  if (!rows.length) { toast('Không có giao dịch để xuất'); return; }
+  const C = (v, s) => ({ v, s }), N = (v, s) => (v ? { v, s: s || 2 } : '');
+  const showBal = !sel.all && exType === 'all';
+  let bal = showBal ? exOpening(sel.ids, from) : 0;
+  const head = ['Ngày', 'Loại', 'Danh mục', 'Nội dung', 'Nguồn tiền / người gửi', 'Tài khoản', 'Tiền vào (₫)', 'Tiền ra (₫)'].concat(showBal ? ['Số dư (₫)'] : []);
+  const typeName = { all: 'Thu và chi', in: 'Chỉ khoản thu', out: 'Chỉ khoản chi' }[exType];
+  const out = [
+    [C('SAO KÊ THU CHI – ' + BRAND, 5)],
+    [C('Chủ ví: ' + (S.owner || ''), 1)],
+    [C('Tài khoản: ' + sel.label)],
+    [C('Thời gian: ' + (from ? fmt(from) : 'từ đầu') + ' – ' + (to ? fmt(to) : 'nay') + ' · ' + typeName)],
+    [C('Ngày xuất: ' + fmt(today()), 6)],
+    []
+  ];
+  if (showBal) out.push([C('Số dư đầu kỳ', 1), '', '', '', '', '', '', '', C(bal, 4)]);
+  out.push(head.map(t => C(t, 3)));
+  let tin = 0, tout = 0;
+  for (const r of rows) {
+    const it = r.it; tin += r.vin; tout += r.vout; bal += r.vin - r.vout;
+    const accName = it.type === 'tr' ? accById(it.acc).name + ' → ' + accById(it.to).name : accById(it.acc).name;
+    const content = it.note || (it.type === 'tr' ? 'Chuyển tiền' + (r.kind === 'Chuyển nội bộ' ? ' ' + money(it.amount) : '') : it.cat);
+    const row = [C(fmt(it.date)), C(r.kind), C(it.cat || ''), C(content), C(it.src || ''), C(accName), N(r.vin, 7), N(r.vout, 8)];
+    if (showBal) row.push(C(bal, 2));
+    out.push(row);
+  }
+  out.push([]);
+  out.push([C('Tổng tiền vào', 1), '', '', '', '', '', C(tin, 4)]);
+  out.push([C('Tổng tiền ra', 1), '', '', '', '', '', '', C(tout, 4)]);
+  out.push([C('Chênh lệch (vào − ra)', 1), '', '', '', '', '', C(tin - tout, 4)]);
+  if (showBal) out.push([C('Số dư cuối kỳ', 1), '', '', '', '', '', '', '', C(bal, 4)]);
+  // Trang tổng hợp
+  const byCat = {}, bySrc = {}; let chiT = 0, thuT = 0;
+  for (const r of rows) { if (r.kind === 'Chi') chiT += r.vout; if (r.kind === 'Thu') thuT += r.vin; if (r.kind === 'Chi') byCat[r.it.cat] = (byCat[r.it.cat] || 0) + r.vout; if (r.kind === 'Thu') { const k = r.it.src || r.it.cat; bySrc[k] = (bySrc[k] || 0) + r.vin; } }
+  const sum = [[C('TỔNG HỢP – ' + sel.label, 5)], [C('Thời gian: ' + (from ? fmt(from) : 'từ đầu') + ' – ' + (to ? fmt(to) : 'nay'), 6)], []];
+  if (exType !== 'in') { sum.push([C('Chi theo danh mục', 3), C('Số tiền (₫)', 3), C('Tỷ lệ', 3)]);
+    for (const [k, v] of Object.entries(byCat).sort((a, b) => b[1] - a[1])) sum.push([C(k), C(v, 2), C(Math.round(v / chiT * 100) + '%')]);
+    sum.push([C('Tổng chi tiêu', 1), C(chiT, 4)], []); }
+  if (exType !== 'out') { sum.push([C('Thu theo nguồn tiền', 3), C('Số tiền (₫)', 3), C('Tỷ lệ', 3)]);
+    for (const [k, v] of Object.entries(bySrc).sort((a, b) => b[1] - a[1])) sum.push([C(k), C(v, 2), C(Math.round(v / thuT * 100) + '%')]);
+    sum.push([C('Tổng thu nhập', 1), C(thuT, 4)]); }
+  const bytes = buildXlsx([['Sao kê', sheetXml(out, [12, 14, 14, 30, 22, 26, 16, 16, 18])], ['Tổng hợp', sheetXml(sum, [28, 18, 10])]]);
+  const safe = fold(sel.label).replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 30) || 'tat-ca';
+  const name = `Sao-ke-${safe}-${(from || 'dau').replace(/-/g, '')}-${(to || 'nay').replace(/-/g, '')}.xlsx`;
+  const mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  if (window.Android && Android.saveFile) { try { Android.saveFile(name, B64(bytes), mime); } catch (err) { toast('Không lưu được file'); } }
+  else { const url = URL.createObjectURL(new Blob([bytes], { type: mime })); const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); toast('Đã tạo file ' + name); }
+  window.__lastXlsx = bytes;
+};
+window.onFileSaved = ok => {
+  if (!ok) { toast('Chưa lưu file'); return; }
+  closeAll(); toast('Đã lưu sao kê. Bấm "Mở / gửi" để xem hoặc gửi file', true);
+  $('undoBtn').textContent = 'Mở / gửi';
+  $('undoBtn').onclick = () => { try { Android.openSaved(); } catch (e) {} $('toast').classList.remove('show'); restoreUndo(); };
+};
+
+/* ---------- Sao lưu ---------- */
+$('bkOpen').onclick = () => { closeAll(); $('bkText').value = ''; $('bkMask').classList.add('show'); };
+const backupText = () => JSON.stringify({ note: 'Bản sao lưu chứa toàn bộ dữ liệu ví. Chỉ gửi cho chính mình.', app: 'yun0213', v: 4, at: new Date().toISOString(), settings: { mode: S.mode, owner: S.owner, theme: S.theme, budget: S.budget }, accounts: accs, autos, stocks: stks, items });
+$('shareBtn').onclick = () => {
+  const txt = backupText();
+  if (window.Android && Android.share) Android.share(txt, 'Sao lưu ' + BRAND + ' ' + fmt(today()));
+  else { $('bkText').value = txt; toast('Đã hiện bản sao lưu bên dưới, bấm Chép'); }
+};
+$('copyBtn').onclick = async () => {
+  const txt = $('bkText').value || backupText(); $('bkText').value = txt;
+  try { if (window.Android && Android.copy) Android.copy(txt); else await navigator.clipboard.writeText(txt); toast('Đã chép'); }
+  catch (e) { $('bkText').select(); toast('Hãy giữ ô chữ để chép'); }
+};
+$('restoreBtn').onclick = () => {
+  try {
+    const d = JSON.parse($('bkText').value);
+    const list = Array.isArray(d) ? d : d.items;
+    if (!Array.isArray(list)) throw 0;
+    const clean = list.filter(i => i && (i.type === 'in' || i.type === 'out' || (i.type === 'tr' && i.to)) && Number(i.amount) > 0 && /^\d{4}-\d\d-\d\d$/.test(i.date))
+      .map(i => ({ id: String(i.id || Math.random().toString(36).slice(2)), ts: Number(i.ts) || 0, type: i.type, acc: String(i.acc || 'cash'), to: String(i.to || ''), amount: Math.round(Number(i.amount)), cat: i.type === 'tr' ? '' : String(i.cat || 'Khác'), note: String(i.note || ''), src: String(i.src || '').slice(0, 40), date: i.date }));
+    const ids = new Set(items.map(i => i.id)); let added = 0;
+    for (const i of clean) if (!ids.has(i.id)) { items.push(i); added++; }
+    if (Array.isArray(d.accounts)) {
+      for (const a of d.accounts) if (a && a.id && !accs.some(x => x.id === String(a.id)))
+        accs.push({ id: String(a.id), bank: String(a.bank || 'Khác'), name: String(a.name || 'Tài khoản').slice(0, 30), last: String(a.last || '').replace(/\D/g, '').slice(0, 4), init: Math.round(Number(a.init) || 0), hidden: !!a.hidden, kind: KINDS[a.kind] ? a.kind : 'pay', limit: Math.max(0, Math.round(Number(a.limit) || 0)), stmt: Math.min(31, Math.max(0, Math.round(Number(a.stmt) || 0))), due: Math.min(31, Math.max(0, Math.round(Number(a.due) || 0))), dueDate: /^\d{4}-\d\d-\d\d$/.test(a.dueDate) && a.kind === 'save' ? a.dueDate : '', color: /^#[0-9a-fA-F]{6}$/.test(a.color) ? a.color : COLORS[0] });
+      saveAcc();
+    }
+    if (Array.isArray(d.autos)) {
+      for (const x of d.autos) if (x && x.id && !autos.some(y => y.id === String(x.id)) && accs.some(a => a.id === String(x.acc)))
+        autos.push({ id: String(x.id), type: AUTO_ICON[x.type] ? x.type : 'Khác', name: String(x.name || 'Khoản tự động').slice(0, 40), acc: String(x.acc), day: Math.min(31, Math.max(1, Math.round(Number(x.day) || 1))), amount: Math.max(0, Math.round(Number(x.amount) || 0)), paid: /^\d{4}-\d\d$/.test(x.paid) ? x.paid : '' });
+      saveAuto();
+    }
+    if (Array.isArray(d.stocks)) {
+      for (const s of d.stocks) if (s && s.id && !stks.some(k => k.id === String(s.id)))
+        stks.push({ id: String(s.id), broker: String(s.broker || 'Khác').slice(0, 30), name: String(s.name || 'Tài khoản CK').slice(0, 34), last: String(s.last || '').replace(/\D/g, '').slice(0, 4),
+          cash: Math.max(0, Math.round(Number(s.cash) || 0)), realized: Math.round(Number(s.realized) || 0), hidden: !!s.hidden,
+          items: (Array.isArray(s.items) ? s.items : []).filter(x => x && x.code).map(x => ({ id: String(x.id || Math.random().toString(36).slice(2)), code: String(x.code).toUpperCase().replace(/[^A-Z0-9.]/g, '').slice(0, 10), qty: Math.max(0, Math.round(Number(x.qty) || 0)), cost: Math.max(0, Math.round(Number(x.cost) || 0)), price: Math.max(0, Math.round(Number(x.price) || 0)), note: String(x.note || '').slice(0, 60) })) });
+      saveStk();
+    }
+    const st = d.settings;
+    if (st && typeof st === 'object') {
+      if (typeof st.owner === 'string') S.owner = st.owner.slice(0, 28);
+      if (THEMES.some(t => t[0] === st.theme)) S.theme = st.theme;
+      if (Number(st.budget) >= 0) S.budget = Math.round(Number(st.budget));
+      saveS(); applyLook();
+    }
+    save(); closeAll(); render(); toast('Đã khôi phục ' + added + ' giao dịch');
+  } catch (e) { toast('Bản sao lưu không hợp lệ'); }
+};
+
+window.onAndroidBack = () => {
+  if ($('lock').classList.contains('show')) return (pinMode === 'unlock' || !S.pin) ? false : ($('lock').classList.remove('show'), true);
+  const open = [...document.querySelectorAll('.mask.show')].sort((a, b) => (+getComputedStyle(b).zIndex || 0) - (+getComputedStyle(a).zIndex || 0))[0]; if (open) { open.classList.remove('show'); return true; } return false;
+};
+
+/* ---------- Khởi động ---------- */
+buildReport(); placeAccCard();
+if (S.autoHide !== false) { S.hide = true; saveS(); applyLook(); }
+let VER = ''; try { if (window.Android && Android.version) VER = Android.version(); } catch (e) {}
+document.querySelectorAll('.ver').forEach(el => el.textContent = VER ? 'Ví yun0213 · phiên bản ' + VER : '');
+applyLook(); render();
+showLock(S.pin ? 'unlock' : 'set1');
+setTimeout(() => { $('splash').classList.add('fade'); setTimeout(() => $('splash').classList.remove('show'), 380); }, 1100);
+}
+</script>
+</body>
+</html>
